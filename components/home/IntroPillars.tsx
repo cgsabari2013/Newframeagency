@@ -46,10 +46,10 @@ function PenArt() {
     <svg viewBox="0 0 112 96" className="h-full w-full overflow-visible" aria-hidden>
       <motion.path d="M8 80 C 30 10, 70 10, 96 64" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4, ease: "easeInOut" }} />
       <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.9 }}>
-        <line x1="8" y1="80" x2="30" y2="12" stroke="#5A9E25" strokeWidth="1.2" strokeDasharray="3 3" />
-        <line x1="96" y1="64" x2="70" y2="12" stroke="#5A9E25" strokeWidth="1.2" strokeDasharray="3 3" />
-        {[[8, 80], [96, 64]].map(([x, y]) => <rect key={x} x={x - 4} y={y - 4} width="8" height="8" fill="#F5F9EF" stroke="#5A9E25" strokeWidth="1.5" />)}
-        {[[30, 12], [70, 12]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3.5" fill="#5A9E25" />)}
+        <line x1="8" y1="80" x2="30" y2="12" stroke="#1F5BFF" strokeWidth="1.2" strokeDasharray="3 3" />
+        <line x1="96" y1="64" x2="70" y2="12" stroke="#1F5BFF" strokeWidth="1.2" strokeDasharray="3 3" />
+        {[[8, 80], [96, 64]].map(([x, y]) => <rect key={x} x={x - 4} y={y - 4} width="8" height="8" fill="#F7F8FA" stroke="#1F5BFF" strokeWidth="1.5" />)}
+        {[[30, 12], [70, 12]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3.5" fill="#1F5BFF" />)}
       </motion.g>
       <motion.g initial={{ x: 0, y: 0 }} animate={{ x: [0, 12, 0], y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}>
         <path d="M86 52 l10 12 l-4 10 l-8 -2 z" fill="currentColor" opacity=".9" />
@@ -65,7 +65,7 @@ function SignalArt() {
       <path d="M14 40 h14 l30 -18 v52 l-30 -18 h-14 z" fill="currentColor" />
       <path d="M24 56 l6 20 h9 l-5 -20" fill="currentColor" opacity=".8" />
       {[0, 1, 2].map((i) => (
-        <motion.path key={i} d={`M${68 + i * 12} ${30 - i * 6} Q ${80 + i * 14} 48 ${68 + i * 12} ${66 + i * 6}`} fill="none" stroke="#5A9E25" strokeWidth="3" strokeLinecap="round"
+        <motion.path key={i} d={`M${68 + i * 12} ${30 - i * 6} Q ${80 + i * 14} 48 ${68 + i * 12} ${66 + i * 6}`} fill="none" stroke="#1F5BFF" strokeWidth="3" strokeLinecap="round"
           animate={{ opacity: [0, 1, 0], x: [0, 6, 10] }} transition={{ duration: 1.8, repeat: Infinity, delay: i * 0.35, ease: "easeOut" }} />
       ))}
     </svg>
@@ -81,8 +81,8 @@ function GrowthArt() {
         <motion.rect key={i} x={10 + i * 24} y={90 - h} width="16" height={h} rx="3" fill="currentColor" opacity={0.55 + i * 0.15}
           style={{ transformOrigin: `${18 + i * 24}px 90px` }} initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 + i * 0.12, type: "spring", stiffness: 120, damping: 12 }} />
       ))}
-      <motion.path d="M6 64 L 40 40 L 60 50 L 102 10" fill="none" stroke="#2F5D1F" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 0.7, duration: 0.9 }} />
-      <motion.path d="M88 8 L 104 8 L 104 24" fill="none" stroke="#2F5D1F" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.5 }} />
+      <motion.path d="M6 64 L 40 40 L 60 50 L 102 10" fill="none" stroke="#0B1B3F" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 0.7, duration: 0.9 }} />
+      <motion.path d="M88 8 L 104 8 L 104 24" fill="none" stroke="#0B1B3F" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.5 }} />
     </svg>
   );
 }

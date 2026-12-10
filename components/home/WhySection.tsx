@@ -21,9 +21,9 @@ export function WhySection() {
         <div className="relative mx-auto w-full max-w-[520px]">
           <div aria-hidden className="dash-stripes absolute -left-6 top-10 h-44 w-44 -rotate-6 text-orange/70 [mask-image:radial-gradient(closest-side,#000_60%,transparent)]" />
           <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-b-[28px] rounded-t-[260px] border-[2px] border-orange" />
-          <MaskReveal className="relative rounded-b-[28px] rounded-t-[260px] bg-burgundy-ink shadow-lift" color="#5A9E25">
+          <MaskReveal className="relative rounded-b-[28px] rounded-t-[260px] bg-burgundy-ink shadow-lift" color="#1F5BFF">
             <div className="relative aspect-[4/5] w-full">
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(90,158,37,.45),transparent_60%)]" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(31,91,255,.45),transparent_60%)]" />
               <FunnelViz className="absolute inset-x-[6%] bottom-[2%] top-[14%]" />
             </div>
           </MaskReveal>

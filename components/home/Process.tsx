@@ -27,7 +27,7 @@ export function Process() {
           {/* desktop track */}
           <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-[31px] hidden h-[3px] rounded bg-burgundy/10 md:block">
             <motion.div className="h-full origin-left rounded bg-brand-gradient" style={{ scaleX: p }} />
-            <span className="absolute -top-[4px] left-0 h-[11px] w-[11px] rounded-full bg-orange shadow-[0_0_12px_#5A9E25] animate-[packetX_3.2s_linear_infinite]" />
+            <span className="absolute -top-[4px] left-0 h-[11px] w-[11px] rounded-full bg-orange shadow-[0_0_12px_#1F5BFF] animate-[packetX_3.2s_linear_infinite]" />
           </div>
           {/* mobile track */}
           <div aria-hidden className="absolute bottom-6 left-[31px] top-6 w-[3px] rounded bg-burgundy/10 md:hidden">

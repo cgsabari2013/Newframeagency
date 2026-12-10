@@ -47,7 +47,7 @@ export function ServicesGrid() {
 }
 
 function BrandStrip() {
-  const sw = ["#F5F9EF", "#5A9E25", "#B8F135", "#1F3F14"];
+  const sw = ["#F7F8FA", "#1F5BFF", "#6EA8FF", "#0A1530"];
   return (
     <div className="flex items-center gap-4" aria-hidden>
       <span className="font-display text-[56px] font-extrabold leading-none tracking-tight text-cream">Aa</span>

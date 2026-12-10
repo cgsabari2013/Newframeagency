@@ -21,10 +21,10 @@ type Props = {
 
 const styles: Record<Variant, string> = {
   primary:
-    "text-white bg-[linear-gradient(135deg,#2F5D1F_0%,#4E8A2A_55%,#5A9E25_100%)] bg-[length:160%_160%] bg-left hover:bg-right shadow-btn",
-  secondary: "text-burgundy bg-cream border-[1.5px] border-burgundy hover:bg-white shadow-[0_1px_0_rgba(255,255,255,.9)_inset]",
+    "text-white bg-orange hover:bg-orange-bright shadow-btn",
+  secondary: "text-burgundy bg-transparent border border-burgundy/20 hover:border-burgundy/45 hover:bg-burgundy/[0.03]",
   dark: "text-cream bg-charcoal hover:bg-black shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_8px_20px_-10px_rgba(0,0,0,.6)]",
-  light: "text-burgundy bg-cream-soft hover:bg-white shadow-[inset_0_1px_0_#fff,0_8px_24px_-12px_rgba(0,0,0,.45)]",
+  light: "text-burgundy bg-white hover:bg-cream shadow-[inset_0_1px_0_#fff,0_8px_24px_-12px_rgba(0,0,0,.45)]",
   ghost: "text-burgundy hover:bg-burgundy/5",
 };
 const sizes = { sm: "h-10 px-4 text-[14px]", md: "h-12 px-6 text-[15px]", lg: "h-14 px-7 text-[16px]" };

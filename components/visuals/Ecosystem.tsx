@@ -14,22 +14,22 @@ export function Ecosystem() {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[480px] [container-type:inline-size]" role="img" aria-label="Design, marketing, content and digital execution connected through one NewFrame team">
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#2F5D1F" strokeOpacity=".12" strokeDasharray="1 2" />
-        <motion.circle cx="50" cy="50" r="28" fill="none" stroke="#5A9E25" strokeOpacity=".35" strokeWidth=".4" strokeDasharray="3 3" animate={{ rotate: 360 }} style={{ transformOrigin: "50px 50px" }} transition={{ duration: 40, repeat: Infinity, ease: "linear" }} />
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#0B1B3F" strokeOpacity=".12" strokeDasharray="1 2" />
+        <motion.circle cx="50" cy="50" r="28" fill="none" stroke="#1F5BFF" strokeOpacity=".35" strokeWidth=".4" strokeDasharray="3 3" animate={{ rotate: 360 }} style={{ transformOrigin: "50px 50px" }} transition={{ duration: 40, repeat: Infinity, ease: "linear" }} />
         {nodes.map((n, i) => (
           <g key={n.t}>
-            <line x1="50" y1="50" x2={n.x} y2={n.y} stroke="#2F5D1F" strokeOpacity=".25" strokeWidth=".5" />
-            <circle r="1.3" fill="#5A9E25">
+            <line x1="50" y1="50" x2={n.x} y2={n.y} stroke="#0B1B3F" strokeOpacity=".25" strokeWidth=".5" />
+            <circle r="1.3" fill="#1F5BFF">
               <animateMotion dur="2.4s" begin={`${i * 0.6}s`} repeatCount="indefinite" path={`M${n.x},${n.y} L50,50`} />
             </circle>
-            <circle r="1" fill="#2F5D1F">
+            <circle r="1" fill="#0B1B3F">
               <animateMotion dur="2.4s" begin={`${i * 0.6 + 1.2}s`} repeatCount="indefinite" path={`M50,50 L${n.x},${n.y}`} />
             </circle>
           </g>
         ))}
         {nodes.map((n, i) => {
           const m = nodes[(i + 1) % 4];
-          return <path key={"arc" + i} d={`M${n.x},${n.y} Q50,50 ${m.x},${m.y}`} fill="none" stroke="#5A9E25" strokeOpacity=".12" strokeWidth=".4" />;
+          return <path key={"arc" + i} d={`M${n.x},${n.y} Q50,50 ${m.x},${m.y}`} fill="none" stroke="#1F5BFF" strokeOpacity=".12" strokeWidth=".4" />;
         })}
       </svg>
       <motion.div initial={{ scale: 0.6, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 120 }}
@@ -40,7 +40,7 @@ export function Ecosystem() {
       {nodes.map(({ t, I, x, y }, i) => (
         <motion.div key={t} initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.12, type: "spring" }}
           className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[1.4cqw]" style={{ left: `${x}%`, top: `${y}%` }}>
-          <span className="grid h-[13cqw] w-[13cqw] place-items-center rounded-full bg-burgundy text-cream shadow-[0_0_0_2cqw_rgba(90,158,37,.12)]"><I className="h-[5.4cqw] w-[5.4cqw]" /></span>
+          <span className="grid h-[13cqw] w-[13cqw] place-items-center rounded-full bg-burgundy text-cream shadow-[0_0_0_2cqw_rgba(31,91,255,.12)]"><I className="h-[5.4cqw] w-[5.4cqw]" /></span>
           <span className="whitespace-nowrap rounded-full bg-cream-soft px-[2.4cqw] py-[0.8cqw] text-[3.2cqw] font-bold text-burgundy shadow-soft">{t}</span>
         </motion.div>
       ))}
