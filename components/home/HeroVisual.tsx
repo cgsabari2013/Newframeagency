@@ -48,7 +48,7 @@ export function HeroVisual() {
           {/* open "frame" brand motif drawing itself */}
           <svg viewBox="0 0 100 100" className="absolute left-[18%] top-[16%] w-[64%] overflow-visible" aria-hidden>
             <motion.path
-              d="M30 8 H92 V92 H60" fill="none" stroke="#FFF8F0" strokeOpacity=".22" strokeWidth="3" strokeLinecap="square"
+              d="M30 8 H92 V92 H60" fill="none" stroke="#F5F9EF" strokeOpacity=".22" strokeWidth="3" strokeLinecap="square"
               initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.9, ease: "easeInOut" }}
             />
           </svg>
@@ -60,7 +60,7 @@ export function HeroVisual() {
         <motion.div initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", delay: 1.1, stiffness: 120, damping: 14 }} className="relative h-full w-full rounded-full bg-cream shadow-soft">
           <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden>
             <defs><path id="badgePath" d="M50 50 m-37 0 a37 37 0 1 1 74 0 a37 37 0 1 1 -74 0" /></defs>
-            <text fontSize="9.6" fontWeight="800" letterSpacing="2.6" fill="#790C13" fontFamily="Plus Jakarta Sans Variable, sans-serif">
+            <text fontSize="9.6" fontWeight="800" letterSpacing="2.6" fill="#2F5D1F" fontFamily="Plus Jakarta Sans Variable, sans-serif">
               <textPath href="#badgePath">DESIGN • MARKETING • GROWTH •</textPath>
             </text>
           </svg>
@@ -71,15 +71,15 @@ export function HeroVisual() {
 
       {/* 3D forms */}
       <Layer depth={-18} sx={sx} sy={sy} className="absolute right-[4%] top-[30%] z-10 h-[11cqw] w-[11cqw]">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.4, type: "spring" }} className="h-full w-full animate-float rounded-full bg-[radial-gradient(circle_at_32%_28%,#FFB08A_0%,#FF713A_28%,#F0440B_55%,#790C13_100%)] shadow-[0_2cqw_4cqw_-1cqw_rgba(121,12,19,.55)]" />
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.4, type: "spring" }} className="h-full w-full animate-float rounded-full bg-[radial-gradient(circle_at_32%_28%,#E4FFA8_0%,#B8F135_28%,#5A9E25_55%,#2F5D1F_100%)] shadow-[0_2cqw_4cqw_-1cqw_rgba(47,93,31,.55)]" />
       </Layer>
       <Layer depth={-10} sx={sx} sy={sy} className="absolute bottom-[2%] left-[40%] z-0 h-[14cqw] w-[14cqw]">
         <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.6, type: "spring" }} className="h-full w-full animate-float-slow">
-          <div className="h-full w-full rounded-full bg-[conic-gradient(from_200deg,#790C13,#F0440B,#FFB08A,#F0440B,#790C13)] [mask:radial-gradient(circle,transparent_42%,#000_43%)] [transform:rotateX(62deg)]" />
+          <div className="h-full w-full rounded-full bg-[conic-gradient(from_200deg,#2F5D1F,#5A9E25,#E4FFA8,#5A9E25,#2F5D1F)] [mask:radial-gradient(circle,transparent_42%,#000_43%)] [transform:rotateX(62deg)]" />
         </motion.div>
       </Layer>
       <Layer depth={22} sx={sx} sy={sy} className="absolute left-[8%] top-[4%] z-10 h-[6cqw] w-[6cqw]">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1, rotate: 45 }} transition={{ delay: 1.5, type: "spring" }} className="h-full w-full animate-float rounded-[1.2cqw] bg-gradient-to-br from-burgundy-rich to-burgundy-deep shadow-[0.8cqw_0.8cqw_0_#F0440B]" />
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1, rotate: 45 }} transition={{ delay: 1.5, type: "spring" }} className="h-full w-full animate-float rounded-[1.2cqw] bg-gradient-to-br from-burgundy-rich to-burgundy-deep shadow-[0.8cqw_0.8cqw_0_#5A9E25]" />
       </Layer>
 
       {/* browser — website building itself */}
@@ -135,7 +135,7 @@ function useLoop(steps: number, ms: number, start = 0) {
   return s;
 }
 
-const card = "rounded-[2.4cqw] border-[0.3cqw] border-charcoal bg-cream-soft shadow-[1.2cqw_1.2cqw_0_0_#242222]";
+const card = "rounded-[2.4cqw] border-[0.3cqw] border-charcoal bg-cream-soft shadow-[1.2cqw_1.2cqw_0_0_#142010]";
 
 function BrowserBuild() {
   // 0 blank → 1 nav → 2 headline → 3 image → 4 button → 5 cursor click → 6 hold → 7 hold
@@ -180,7 +180,7 @@ function BrowserBuild() {
           animate={on(4) ? { x: "13cqw", y: "24cqw" } : on(2) ? { x: "40cqw", y: "15cqw" } : { x: "30cqw", y: "6cqw" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill="#242222" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+          <path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill="#142010" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
         </motion.svg>
       </div>
     </div>
@@ -197,12 +197,12 @@ function AnalyticsCard() {
       </div>
       <svg viewBox="0 0 100 60" className="mt-[1.6cqw] w-full overflow-visible" aria-hidden>
         <defs>
-          <linearGradient id="hv-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#F0440B" stopOpacity=".35" /><stop offset="1" stopColor="#F0440B" stopOpacity="0" /></linearGradient>
+          <linearGradient id="hv-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#5A9E25" stopOpacity=".35" /><stop offset="1" stopColor="#5A9E25" stopOpacity="0" /></linearGradient>
         </defs>
-        {[15, 30, 45].map((y) => <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#242222" strokeOpacity=".07" strokeDasharray="2 3" />)}
+        {[15, 30, 45].map((y) => <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#142010" strokeOpacity=".07" strokeDasharray="2 3" />)}
         <motion.path d={`${path} V60 H0Z`} fill="url(#hv-area)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.8 }} />
-        <motion.path d={path} fill="none" stroke="#790C13" strokeWidth="2.4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 1.6, ease: "easeInOut" }} />
-        <motion.circle cx="100" cy="6" r="3.2" fill="#F0440B" stroke="#fff" strokeWidth="1.4" initial={{ scale: 0 }} animate={{ scale: [0, 1.3, 1] }} transition={{ delay: 2.8, duration: 0.5 }} />
+        <motion.path d={path} fill="none" stroke="#2F5D1F" strokeWidth="2.4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 1.6, ease: "easeInOut" }} />
+        <motion.circle cx="100" cy="6" r="3.2" fill="#5A9E25" stroke="#fff" strokeWidth="1.4" initial={{ scale: 0 }} animate={{ scale: [0, 1.3, 1] }} transition={{ delay: 2.8, duration: 0.5 }} />
       </svg>
       <div className="mt-[1.4cqw] flex items-end gap-[0.9cqw]">
         {[30, 45, 38, 60, 72, 90].map((h, i) => (
@@ -233,7 +233,7 @@ function SocialPost() {
         </span>
         <span className="space-y-[0.6cqw]"><span className="block h-[1.2cqw] w-[10cqw] rounded-full bg-charcoal" /><span className="block h-[1cqw] w-[6cqw] rounded-full bg-charcoal/20" /></span>
       </div>
-      <div className="relative mt-[1.6cqw] grid aspect-[4/4.2] place-items-center overflow-hidden rounded-[1.4cqw] bg-[linear-gradient(160deg,#FF713A,#F0440B_45%,#790C13)]">
+      <div className="relative mt-[1.6cqw] grid aspect-[4/4.2] place-items-center overflow-hidden rounded-[1.4cqw] bg-[linear-gradient(160deg,#B8F135,#5A9E25_45%,#2F5D1F)]">
         <span className="absolute -left-[10%] top-[15%] h-[45%] w-[45%] rounded-full bg-cream/25" />
         <span className="absolute bottom-0 right-[8%] h-[55%] w-[34%] rounded-t-full bg-burgundy-deep/60" />
         <span className="relative grid h-[7cqw] w-[7cqw] place-items-center rounded-full bg-white/90 text-burgundy"><Play className="ml-[0.3cqw] h-[3cqw] w-[3cqw] fill-current" /></span>
@@ -259,7 +259,7 @@ function SocialPost() {
 }
 
 function BrandKit() {
-  const colors = ["#790C13", "#F0440B", "#FFF8F0", "#242222"];
+  const colors = ["#2F5D1F", "#5A9E25", "#F5F9EF", "#142010"];
   return (
     <div className={`${card} p-[2cqw]`}>
       <div className="text-[1.7cqw] font-bold uppercase tracking-[0.12em] text-muted">Brand kit</div>

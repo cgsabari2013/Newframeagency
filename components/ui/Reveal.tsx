@@ -25,7 +25,7 @@ export function Stagger({ children, className = "" }: { children: ReactNode; cla
 }
 
 /** Image/visual reveal: a burgundy "frame" panel wipes away to uncover the content. */
-export function MaskReveal({ children, className = "", delay = 0, color = "#790C13" }: { children: ReactNode; className?: string; delay?: number; color?: string }) {
+export function MaskReveal({ children, className = "", delay = 0, color = "#2F5D1F" }: { children: ReactNode; className?: string; delay?: number; color?: string }) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <motion.div initial={{ scale: 1.08 }} whileInView={{ scale: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 1.3, delay, ease }} className="h-full w-full">

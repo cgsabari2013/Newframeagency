@@ -39,11 +39,11 @@ export function FunnelViz({ className = "relative" }: { className?: string }) {
         const x = (0.5 + (p.u * 0.92 + wob) * hw) * W;
         const y = p.y * H;
         const k = Math.min(1, Math.max(0, (p.y - TOP) / (NECK - TOP)));
-        const r = Math.round(255 + (240 - 255) * k), g = Math.round(248 + (68 - 248) * k), b = Math.round(240 + (11 - 240) * k);
+        const r = Math.round(245 + (184 - 245) * k), g = Math.round(249 + (241 - 249) * k), b = Math.round(239 + (53 - 239) * k);
         const alpha = p.y > NECK ? Math.max(0, 1 - (p.y - NECK) / (1 - NECK)) : 1;
         ctx.beginPath();
         ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
-        if (k > 0.75) { ctx.shadowColor = "rgba(255,113,58,.9)"; ctx.shadowBlur = 10; } else ctx.shadowBlur = 0;
+        if (k > 0.75) { ctx.shadowColor = "rgba(184,241,53,.9)"; ctx.shadowBlur = 10; } else ctx.shadowBlur = 0;
         ctx.arc(x, y, p.r * (p.y > BOTTOM ? 0.8 : 1), 0, Math.PI * 2);
         ctx.fill();
       }
@@ -69,7 +69,7 @@ export function FunnelViz({ className = "relative" }: { className?: string }) {
           const y0 = ys[i] * 100, y1 = ys[i + 1] * 100, h0 = half(ys[i]) * 100, h1 = half(ys[i + 1] - 0.0001) * 100;
           return <polygon key={s} points={`${50 - h0},${y0} ${50 + h0},${y0} ${50 + h1},${y1} ${50 - h1},${y1}`} fill={`rgba(255,248,240,${0.05 + i * 0.03})`} stroke="rgba(255,248,240,.28)" strokeWidth=".35" vectorEffect="non-scaling-stroke" />;
         })}
-        <rect x="42" y={BOTTOM * 100} width="16" height={(NECK - BOTTOM) * 100} fill="rgba(240,68,11,.18)" stroke="rgba(240,68,11,.6)" strokeWidth=".35" vectorEffect="non-scaling-stroke" />
+        <rect x="42" y={BOTTOM * 100} width="16" height={(NECK - BOTTOM) * 100} fill="rgba(90,158,37,.18)" stroke="rgba(90,158,37,.6)" strokeWidth=".35" vectorEffect="non-scaling-stroke" />
       </svg>
       <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
       {stages.map((s, i) => (

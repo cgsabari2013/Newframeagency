@@ -17,7 +17,7 @@
   }
   body {
     @apply bg-cream font-sans text-charcoal antialiased;
-    background-image: linear-gradient(180deg, #fff8f0, #fffcf8);
+    background-image: linear-gradient(180deg, #F5F9EF, #FBFDF8);
     overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
@@ -27,9 +27,9 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  ::selection { background: #f0440b; color: #fff; }
+  ::selection { background: #5A9E25; color: #fff; }
   :focus-visible {
-    outline: 2px solid #f0440b;
+    outline: 2px solid #5A9E25;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -41,7 +41,7 @@
 
 @layer components {
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-orange;
+    @apply inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-burgundy-rich;
   }
   .h-display {
     @apply font-display font-extrabold leading-[1.02] tracking-tightest;
@@ -88,7 +88,7 @@
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(135deg, #790c13, #f0440b);
+    background: linear-gradient(135deg, #2F5D1F, #5A9E25);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

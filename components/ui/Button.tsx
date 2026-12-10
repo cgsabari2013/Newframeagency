@@ -21,7 +21,7 @@ type Props = {
 
 const styles: Record<Variant, string> = {
   primary:
-    "text-white bg-[linear-gradient(135deg,#790C13_0%,#B0230F_55%,#F0440B_100%)] bg-[length:160%_160%] bg-left hover:bg-right shadow-btn",
+    "text-white bg-[linear-gradient(135deg,#2F5D1F_0%,#4E8A2A_55%,#5A9E25_100%)] bg-[length:160%_160%] bg-left hover:bg-right shadow-btn",
   secondary: "text-burgundy bg-cream border-[1.5px] border-burgundy hover:bg-white shadow-[0_1px_0_rgba(255,255,255,.9)_inset]",
   dark: "text-cream bg-charcoal hover:bg-black shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_8px_20px_-10px_rgba(0,0,0,.6)]",
   light: "text-burgundy bg-cream-soft hover:bg-white shadow-[inset_0_1px_0_#fff,0_8px_24px_-12px_rgba(0,0,0,.45)]",

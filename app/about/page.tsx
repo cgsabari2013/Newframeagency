@@ -33,7 +33,7 @@ export default function AboutPage() {
         aside={
           <Reveal delay={0.2} className="relative mx-auto w-full max-w-[480px]">
             <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-b-[28px] rounded-t-[240px] border-[1.5px] border-charcoal bg-orange" />
-            <MaskReveal className="relative aspect-[4/5] rounded-b-[28px] rounded-t-[240px] border-[1.5px] border-charcoal bg-[#FBF3EC]">
+            <MaskReveal className="relative aspect-[4/5] rounded-b-[28px] rounded-t-[240px] border-[1.5px] border-charcoal bg-[#FBFDF8]">
               <div className="grid h-full w-full place-items-center p-10 pt-16"><LogoFull className="w-full max-w-[340px]" /></div>
             </MaskReveal>
           </Reveal>

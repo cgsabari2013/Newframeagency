@@ -102,7 +102,7 @@ function SelectionBox({ tag }: { tag: string }) {
         <span key={p} className={`absolute h-2 w-2 border-[1.5px] border-burgundy bg-cream ${p}`} />
       ))}
       <motion.span initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25 }} className="absolute -bottom-3 -right-3 flex translate-x-full translate-y-full items-start">
-        <svg width="16" height="16" viewBox="0 0 18 18" className="-ml-1 -mt-1 shrink-0"><path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill="#F0440B" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" /></svg>
+        <svg width="16" height="16" viewBox="0 0 18 18" className="-ml-1 -mt-1 shrink-0"><path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill="#5A9E25" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" /></svg>
         <span className="mt-2.5 whitespace-nowrap rounded-[6px] rounded-tl-none bg-orange px-2 py-0.5 font-sans text-[12px] font-bold tracking-normal text-white shadow-btn">{tag}</span>
       </motion.span>
     </motion.span>

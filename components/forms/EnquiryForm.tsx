@@ -97,7 +97,7 @@ export function EnquiryForm({ fields, formName, submitLabel, tone = "light", pre
           <div key={f.name} className={f.full || f.type === "textarea" ? "sm:col-span-2" : ""}>
             <label htmlFor={id} className={labelCls}>{f.label}{f.required && <span className="text-orange" aria-hidden> *</span>}</label>
             {f.type === "select" ? (
-              <select {...common} onChange={(e) => set(f.name, e.target.value)} className={`field appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='14'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23790C13'%20stroke-width='2.5'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[right_1rem_center] bg-no-repeat pr-10 ${values[f.name] ? "" : "text-muted"}`}>
+              <select {...common} onChange={(e) => set(f.name, e.target.value)} className={`field appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='14'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%232F5D1F'%20stroke-width='2.5'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[right_1rem_center] bg-no-repeat pr-10 ${values[f.name] ? "" : "text-muted"}`}>
                 <option value="">Select an option</option>
                 {f.options!.map((o) => <option key={o} value={o}>{o}</option>)}
               </select>

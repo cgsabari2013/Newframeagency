@@ -58,7 +58,7 @@ export function CustomCursor() {
         </motion.div>
       </motion.div>
       <motion.svg className="absolute left-0 top-0" style={{ x, y }} width="18" height="18" viewBox="0 0 18 18">
-        <path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill={mode === "view" ? "transparent" : "#F0440B"} stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+        <path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill={mode === "view" ? "transparent" : "#5A9E25"} stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
       </motion.svg>
     </div>
   );

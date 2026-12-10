@@ -34,7 +34,7 @@ export function Header() {
     <>
       <a href="#main" className="sr-only z-[100] rounded-full bg-burgundy px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "bg-cream/80 shadow-[0_1px_0_rgba(121,12,19,.08)] backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "bg-cream/80 shadow-[0_1px_0_rgba(47,93,31,.08)] backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"}`}
       >
         <div className={`container flex items-center justify-between gap-4 transition-[height] duration-500 ${scrolled ? "h-[68px]" : "h-[84px]"}`}>
           <Logo onClick={() => setOpen(false)} />
