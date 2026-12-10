@@ -18,14 +18,14 @@ export function Footer() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/wordmark.png" alt="NewFrame Agency" width={1015} height={177} className="ml-3 mt-2.5 h-7 w-auto" loading="lazy" />
             </Link>
-            <p className="mt-6 max-w-xs font-display text-2xl font-bold tracking-tight text-cream">From Idea to <span className="text-orange">Impact.</span></p>
+            <p className="mt-6 max-w-xs font-display text-2xl font-bold tracking-tight text-cream">From Idea to <span className="text-orange-glow">Impact.</span></p>
             <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-cream/60">A creative and digital marketing agency in Pollachi, Coimbatore — open to ambitious brands across India and worldwide.</p>
             <SocialLinks className="mt-6" />
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] !text-orange">Quick Links</h2>
+              <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] !text-orange-glow">Quick Links</h2>
               <ul className="mt-5 space-y-3 text-[15px]">
                 {[...nav, { href: "/book/", label: "Book a Session" }].map((n) => (
                   <li key={n.href}><Link className="text-cream/75 transition hover:text-white hover:underline hover:decoration-orange hover:underline-offset-4" href={n.href}>{n.label}</Link></li>
@@ -33,7 +33,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] !text-orange">Services</h2>
+              <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] !text-orange-glow">Services</h2>
               <ul className="mt-5 space-y-3 text-[15px]">
                 {footerServices.map((s) => (
                   <li key={s.slug}><Link className="text-cream/75 transition hover:text-white hover:underline hover:decoration-orange hover:underline-offset-4" href={`/services/#${s.slug}`}>{s.footerLabel}</Link></li>
@@ -41,20 +41,20 @@ export function Footer() {
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] !text-orange">Contact</h2>
+              <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] !text-orange-glow">Contact</h2>
               <ul className="mt-5 space-y-4 text-[15px] text-cream/75">
                 <li>
                   <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange-glow" aria-hidden />
                     <span>Phone / WhatsApp<br /><span className="whitespace-nowrap font-semibold text-cream">{site.phoneDisplay}</span></span>
                   </a>
                 </li>
                 <li className="flex gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange-glow" aria-hidden />
                   {site.email ? <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a> : <span>Email address coming soon</span>}
                 </li>
                 <li className="flex gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-glow" aria-hidden />
                   <address className="not-italic leading-relaxed">{site.address.lines.map((l) => <span key={l} className="block">{l}</span>)}</address>
                 </li>
               </ul>
@@ -63,7 +63,7 @@ export function Footer() {
         </div>
 
         <Link href="/contact/" className="group mt-16 flex items-end justify-between gap-6 border-t border-cream/10 pt-10">
-          <span className="h-display text-[13vw] leading-[0.9] text-cream/90 transition-colors group-hover:text-orange lg:text-[150px]">Let&apos;s talk.</span>
+          <span className="h-display text-[13vw] leading-[0.9] text-cream/90 transition-colors group-hover:text-orange-glow lg:text-[150px]">Let&apos;s talk.</span>
           <span className="mb-3 grid h-16 w-16 shrink-0 place-items-center rounded-full bg-orange text-white transition-transform duration-500 group-hover:rotate-45 md:h-24 md:w-24">
             <ArrowUpRight className="h-8 w-8 md:h-10 md:w-10" aria-hidden />
           </span>

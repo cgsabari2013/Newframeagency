@@ -10,8 +10,8 @@ const items = [
 
 export function SocialLinks({ tone = "dark", className = "" }: { tone?: "dark" | "light"; className?: string }) {
   const base = tone === "dark"
-    ? "border-cream/15 text-cream/80 hover:border-orange hover:bg-orange hover:text-white"
-    : "border-burgundy/15 text-burgundy hover:border-orange hover:bg-orange hover:text-white";
+    ? "border-cream/15 text-cream/80 hover:border-orange hover:bg-orange hover:text-charcoal"
+    : "border-burgundy/15 text-burgundy hover:border-orange hover:bg-orange hover:text-charcoal";
   return (
     <ul className={`flex flex-wrap gap-2.5 ${className}`}>
       {items.map(({ key, label, Icon }) => {

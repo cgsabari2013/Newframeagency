@@ -33,8 +33,8 @@ export default function ContactPage() {
             <Reveal delay={0.06}>
               <div className="card-offset flex items-center gap-5 bg-cream-soft p-6">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-cream-peach text-burgundy"><Mail className="h-6 w-6" aria-hidden /></span>
-                <span><span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-orange">Email</span>
-                  {site.email ? <a href={`mailto:${site.email}`} className="font-display text-[19px] font-bold text-burgundy hover:text-orange">{site.email}</a> : <span className="font-display text-[18px] font-bold text-burgundy">Coming soon — WhatsApp us meanwhile</span>}
+                <span><span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-burgundy-rich">Email</span>
+                  {site.email ? <a href={`mailto:${site.email}`} className="font-display text-[19px] font-bold text-burgundy hover:text-burgundy-rich">{site.email}</a> : <span className="font-display text-[18px] font-bold text-burgundy">Coming soon — WhatsApp us meanwhile</span>}
                 </span>
               </div>
             </Reveal>
@@ -53,7 +53,7 @@ export default function ContactPage() {
               </div>
             </Reveal>
             <Reveal delay={0.18}>
-              <div className="pt-2"><span className="text-[13px] font-bold uppercase tracking-[0.14em] text-orange">Follow NewFrame</span><SocialLinks tone="light" className="mt-3" /></div>
+              <div className="pt-2"><span className="text-[13px] font-bold uppercase tracking-[0.14em] text-burgundy-rich">Follow NewFrame</span><SocialLinks tone="light" className="mt-3" /></div>
             </Reveal>
           </div>
 

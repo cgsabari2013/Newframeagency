@@ -24,7 +24,7 @@ export function BookSession() {
           </Reveal>
         </div>
         <Reveal delay={0.1}>
-          <div className="rounded-[28px] border-[1.5px] border-charcoal bg-cream p-6 text-charcoal shadow-[10px_10px_0_0_#1F5BFF] md:p-10">
+          <div className="rounded-[28px] border-[1.5px] border-charcoal bg-cream p-6 text-charcoal shadow-[10px_10px_0_0_#FFCC00] md:p-10">
             <h3 className="font-display text-[24px] font-extrabold">Request a consultation</h3>
             <p className="mt-1.5 text-[15px] text-muted">Share a few details and we&apos;ll get back to you to arrange a time.</p>
             <div className="mt-7">

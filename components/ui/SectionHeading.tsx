@@ -8,10 +8,10 @@ export function SectionHeading({ eyebrow, title, text, align = "left", tone = "l
   const H = as;
   const center = align === "center";
   return (
-    <div className={`${center ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
+    <div data-tone={tone} className={`${center ? "mx-auto text-center" : ""} max-w-3xl ${className}`}>
       {eyebrow && (
         <div className={`eyebrow ${center ? "justify-center" : ""} ${tone === "dark" ? "text-orange-glow" : ""}`}>
-          <span className="inline-block h-2 w-2 rotate-45 border-[1.5px] border-current" aria-hidden />
+          <span className="inline-block h-2 w-2 rotate-45 border-[1.5px] border-orange bg-orange" aria-hidden />
           <ScrambleText text={eyebrow} />
         </div>
       )}

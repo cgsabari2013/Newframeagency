@@ -33,7 +33,7 @@ export function FinalCTA({ title = "Ready to Build Something Remarkable?", text 
           <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-orange/25 blur-[120px]" />
           <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-10 -top-10 h-44 w-44 animate-spin-slow opacity-70 md:h-56 md:w-56">
             <defs><path id="ctaCircle" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0" /></defs>
-            <text fontSize="15" fontWeight="800" letterSpacing="5" fill="#F7F8FA" fontFamily="Plus Jakarta Sans Variable, sans-serif"><textPath href="#ctaCircle">FROM IDEA TO IMPACT • FROM IDEA TO IMPACT •</textPath></text>
+            <text fontSize="15" fontWeight="800" letterSpacing="5" fill="#FAFAF7" fontFamily="Plus Jakarta Sans Variable, sans-serif"><textPath href="#ctaCircle">FROM IDEA TO IMPACT • FROM IDEA TO IMPACT •</textPath></text>
           </svg>
 
           <ol className="relative mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-y-3" aria-label="Idea to impact">
@@ -41,7 +41,7 @@ export function FinalCTA({ title = "Ready to Build Something Remarkable?", text 
               const on = k >= i && k < seq.length + 1;
               return (
                 <li key={t} className="flex items-center">
-                  <motion.span animate={{ scale: k === i ? 1.08 : 1 }} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-bold transition-colors duration-300 ${on ? "border-orange bg-orange text-white" : "border-white/20 text-white/70"}`}>
+                  <motion.span animate={{ scale: k === i ? 1.08 : 1 }} className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-bold transition-colors duration-300 ${on ? "border-orange bg-orange text-charcoal" : "border-white/20 text-charcoal/70"}`}>
                     <I className="h-3.5 w-3.5" aria-hidden />{t}
                   </motion.span>
                   {i < seq.length - 1 && (

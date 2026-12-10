@@ -27,7 +27,7 @@ export function Process() {
           {/* desktop track */}
           <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-[31px] hidden h-[3px] rounded bg-burgundy/10 md:block">
             <motion.div className="h-full origin-left rounded bg-brand-gradient" style={{ scaleX: p }} />
-            <span className="absolute -top-[4px] left-0 h-[11px] w-[11px] rounded-full bg-orange shadow-[0_0_12px_#1F5BFF] animate-[packetX_3.2s_linear_infinite]" />
+            <span className="absolute -top-[4px] left-0 h-[11px] w-[11px] rounded-full bg-orange shadow-[0_0_12px_#FFCC00] animate-[packetX_3.2s_linear_infinite]" />
           </div>
           {/* mobile track */}
           <div aria-hidden className="absolute bottom-6 left-[31px] top-6 w-[3px] rounded bg-burgundy/10 md:hidden">
@@ -44,7 +44,7 @@ export function Process() {
                     <I className="h-6 w-6" aria-hidden />
                   </span>
                   <div className="pt-1 md:pt-6">
-                    <span className={`font-display text-[13px] font-bold tracking-[0.18em] transition-colors ${on ? "text-orange" : "text-muted"}`}>{no}</span>
+                    <span className={`font-display text-[13px] font-bold tracking-[0.18em] transition-colors ${on ? "text-burgundy-rich" : "text-muted"}`}>{no}</span>
                     <h3 className="mt-1 font-display text-[24px] font-extrabold uppercase tracking-tight">{t}</h3>
                     <p className="mt-2 max-w-[260px] text-[15.5px] leading-relaxed text-muted md:mx-auto">{d}</p>
                   </div>

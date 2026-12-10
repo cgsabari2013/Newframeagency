@@ -50,7 +50,7 @@ export function Testimonials() {
               <motion.figure key={i} custom={dir} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.2} onDragEnd={onDrag}
                 initial={{ opacity: 0, x: dir * 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -60 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="cursor-grab active:cursor-grabbing">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-burgundy">Placeholder · {s.role}</span>
-                <Quote className="mt-6 h-10 w-10 fill-orange text-orange" aria-hidden />
+                <Quote className="mt-6 h-10 w-10 fill-orange text-charcoal" aria-hidden />
                 <blockquote className="mt-4 font-display text-[24px] font-bold leading-snug tracking-tight text-charcoal md:text-[32px]">“{s.quote}”</blockquote>
                 <figcaption className="mt-8">
                   <span className="block font-display text-lg font-extrabold text-burgundy">{s.name}</span>

@@ -95,9 +95,9 @@ export function EnquiryForm({ fields, formName, submitLabel, tone = "light", pre
         } as const;
         return (
           <div key={f.name} className={f.full || f.type === "textarea" ? "sm:col-span-2" : ""}>
-            <label htmlFor={id} className={labelCls}>{f.label}{f.required && <span className="text-orange" aria-hidden> *</span>}</label>
+            <label htmlFor={id} className={labelCls}>{f.label}{f.required && <span className="text-burgundy-rich" aria-hidden> *</span>}</label>
             {f.type === "select" ? (
-              <select {...common} onChange={(e) => set(f.name, e.target.value)} className={`field appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='14'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%230B1B3F'%20stroke-width='2.5'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[right_1rem_center] bg-no-repeat pr-10 ${values[f.name] ? "" : "text-muted"}`}>
+              <select {...common} onChange={(e) => set(f.name, e.target.value)} className={`field appearance-none bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='14'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%230A0A0A'%20stroke-width='2.5'%3E%3Cpath%20d='m6%209%206%206%206-6'/%3E%3C/svg%3E")] bg-[right_1rem_center] bg-no-repeat pr-10 ${values[f.name] ? "" : "text-muted"}`}>
                 <option value="">Select an option</option>
                 {f.options!.map((o) => <option key={o} value={o}>{o}</option>)}
               </select>
@@ -134,7 +134,7 @@ function ResultPanel({ result, name, successNote, onReset, dark }: { result: Sub
       className={`rounded-3xl border-[1.5px] p-8 text-center md:p-10 ${dark ? "border-cream/15 bg-white/5 text-cream" : "border-charcoal bg-cream-soft shadow-offset"}`}>
       {result.status === "sent" ? (
         <>
-          <motion.span initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", delay: 0.1 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-orange text-white"><CheckCircle2 className="h-8 w-8" /></motion.span>
+          <motion.span initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", delay: 0.1 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-orange text-charcoal"><CheckCircle2 className="h-8 w-8" /></motion.span>
           <h3 className={`mt-5 font-display text-[26px] font-extrabold ${dark ? "!text-cream" : ""}`}>Thank you{first ? `, ${first}` : ""}!</h3>
           <p className={`mx-auto mt-3 max-w-md ${dark ? "text-cream/75" : "text-muted"}`}>Your message has reached the NewFrame team. {successNote}</p>
         </>

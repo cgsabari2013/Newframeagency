@@ -18,7 +18,7 @@ export function ProjectsShowcase() {
           <SectionHeading eyebrow="Featured work" title="Creative Work. Real Possibilities." highlight={["Possibilities."]}
             text="Explore how creativity, design and digital strategy come together to create impactful brand experiences." />
           <p className="flex max-w-xs items-start gap-2 rounded-2xl border border-burgundy/15 bg-white/70 p-4 text-[13.5px] leading-snug text-muted">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-burgundy-rich" aria-hidden />
             Sample concepts shown as portfolio placeholders — real client work will replace them as projects are published.
           </p>
         </div>

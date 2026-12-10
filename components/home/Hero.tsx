@@ -56,7 +56,7 @@ export function Hero() {
                   })}
                   <span className="relative inline-block">
                     <span className="inline-block overflow-hidden pb-[0.06em] align-bottom">
-                      <motion.span className="inline-block text-orange" initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ duration: 0.85, delay: 0.15 + wordIndex++ * 0.07, ease }}>
+                      <motion.span className="hl inline-block" initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ duration: 0.85, delay: 0.15 + wordIndex++ * 0.07, ease }}>
                         {l.key}<span className="-ml-[0.06em]">.</span>
                       </motion.span>
                     </span>
@@ -80,7 +80,7 @@ export function Hero() {
             {[{ t: "Design", I: PenTool }, { t: "Marketing", I: Megaphone }, { t: "Growth", I: TrendingUp }].map(({ t, I }, i) => (
               <li key={t} className="flex items-center gap-2">
                 {i > 0 && <span aria-hidden className="mr-3 h-4 w-[2px] rounded bg-orange" />}
-                <I className="h-4 w-4 text-orange" aria-hidden />{t}
+                <I className="h-4 w-4 text-burgundy-rich" aria-hidden />{t}
               </li>
             ))}
           </motion.ul>
@@ -102,8 +102,8 @@ function SelectionBox({ tag }: { tag: string }) {
         <span key={p} className={`absolute h-2 w-2 border-[1.5px] border-burgundy bg-cream ${p}`} />
       ))}
       <motion.span initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25 }} className="absolute -bottom-3 -right-3 flex translate-x-full translate-y-full items-start">
-        <svg width="16" height="16" viewBox="0 0 18 18" className="-ml-1 -mt-1 shrink-0"><path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill="#1F5BFF" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" /></svg>
-        <span className="mt-2.5 whitespace-nowrap rounded-[6px] rounded-tl-none bg-orange px-2 py-0.5 font-sans text-[12px] font-bold tracking-normal text-white shadow-btn">{tag}</span>
+        <svg width="16" height="16" viewBox="0 0 18 18" className="-ml-1 -mt-1 shrink-0"><path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill="#FFCC00" stroke="#0A0A0A" strokeWidth="1.2" strokeLinejoin="round" /></svg>
+        <span className="mt-2.5 whitespace-nowrap rounded-[6px] rounded-tl-none bg-orange px-2 py-0.5 font-sans text-[12px] font-bold tracking-normal text-charcoal shadow-btn">{tag}</span>
       </motion.span>
     </motion.span>
   );

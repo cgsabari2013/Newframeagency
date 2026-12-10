@@ -34,7 +34,7 @@ export function Header() {
     <>
       <a href="#main" className="sr-only z-[100] rounded-full bg-burgundy px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "bg-cream/80 shadow-[0_1px_0_rgba(11,27,63,.08)] backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"}`}
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "bg-cream/80 shadow-[0_1px_0_rgba(0,0,0,.08)] backdrop-blur-xl backdrop-saturate-150" : "bg-transparent"}`}
       >
         <div className={`container flex items-center justify-between gap-4 transition-[height] duration-500 ${scrolled ? "h-[68px]" : "h-[84px]"}`}>
           <Logo onClick={() => setOpen(false)} />
@@ -91,7 +91,7 @@ export function Header() {
               <ul className="divide-y divide-burgundy/10 border-y border-burgundy/10">
                 {[...nav, { href: "/book/", label: "Book a Session" }].map((n, i) => (
                   <motion.li key={n.href} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.06, duration: 0.5 }}>
-                    <Link href={n.href} onClick={() => setOpen(false)} className={`flex items-center justify-between py-4 font-display text-[30px] font-extrabold tracking-tight ${isActive(path, n.href) ? "text-orange" : "text-burgundy"}`}>
+                    <Link href={n.href} onClick={() => setOpen(false)} className={`flex items-center justify-between py-4 font-display text-[30px] font-extrabold tracking-tight ${isActive(path, n.href) ? "text-burgundy-rich" : "text-burgundy"}`}>
                       {n.label}
                       <span className="font-sans text-sm font-semibold text-muted">0{i + 1}</span>
                     </Link>

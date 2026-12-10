@@ -20,7 +20,7 @@ export function ProjectCard({ p, category, tall = false, priority = false }: { p
         <span className="rounded-full border border-burgundy/20 px-3 py-1 text-[12px] font-semibold text-muted">{p.industry.replace("Sample sector: ", "Sample · ")}</span>
       </div>
       <h3 className="mt-3 font-display text-[26px] font-extrabold tracking-tight md:text-[28px]">
-        <Link href={`/work/${p.slug}/`} className="transition-colors hover:text-orange">{p.title}</Link>
+        <Link href={`/work/${p.slug}/`} className="transition-colors hover:text-burgundy-rich">{p.title}</Link>
       </h3>
       <p className="mt-2 max-w-lg text-[15.5px] leading-relaxed text-muted">{p.summary}</p>
       <Link href={`/work/${p.slug}/`} className="mt-5 inline-flex h-10 items-center gap-2 rounded-full border-[1.5px] border-charcoal px-4 text-[14px] font-bold text-charcoal transition-all hover:bg-charcoal hover:text-cream">

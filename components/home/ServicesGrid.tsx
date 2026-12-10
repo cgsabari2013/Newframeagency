@@ -25,7 +25,7 @@ export function ServicesGrid() {
               <motion.article key={s.slug} variants={fadeUp} className={`${featured ? "md:col-span-2" : ""}`}>
                 <Link href={`/services/#${s.slug}`} className={`group card-offset relative flex h-full min-h-[290px] flex-col overflow-hidden p-6 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-offset-lg md:p-7 ${tone} ${!featured ? "hover:bg-white" : ""}`}>
                   <div className="flex items-start justify-between gap-4">
-                    <span className={`font-display text-[13px] font-bold tracking-[0.16em] ${featured ? "text-orange-glow" : "text-orange"}`}>{s.no}</span>
+                    <span className={`font-display text-[13px] font-bold tracking-[0.16em] ${featured ? "text-orange-glow" : "text-burgundy-rich"}`}>{s.no}</span>
                     <ServiceIcon k={s.icon} tile={featured ? "bg-white/10 text-cream" : "bg-cream text-burgundy group-hover:bg-burgundy group-hover:text-cream transition-colors"} />
                   </div>
                   {featured && <div className="my-6 hidden md:block">{i === 0 ? <BrandStrip /> : <EditTimeline />}</div>}
@@ -47,7 +47,7 @@ export function ServicesGrid() {
 }
 
 function BrandStrip() {
-  const sw = ["#F7F8FA", "#1F5BFF", "#6EA8FF", "#0A1530"];
+  const sw = ["#FAFAF7", "#FFCC00", "#FFDD33", "#050505"];
   return (
     <div className="flex items-center gap-4" aria-hidden>
       <span className="font-display text-[56px] font-extrabold leading-none tracking-tight text-cream">Aa</span>

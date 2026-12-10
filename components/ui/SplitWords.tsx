@@ -11,7 +11,7 @@ export function SplitWords({ text, className = "", delay = 0, highlight = [] as 
         return (
           <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
             <motion.span
-              className={`inline-block ${highlight.includes(clean) ? "text-orange" : ""}`}
+              className={`inline-block ${highlight.includes(clean) ? "hl" : ""}`}
               initial={{ y: "105%" }}
               whileInView={{ y: "0%" }}
               viewport={{ once: true, margin: "-40px" }}

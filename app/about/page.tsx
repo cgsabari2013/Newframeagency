@@ -40,7 +40,7 @@ export default function AboutPage() {
         }
       />
 
-      <section aria-label="What we bring together" className="border-y-[1.5px] border-charcoal bg-orange py-5 text-white">
+      <section aria-label="What we bring together" className="border-y-[1.5px] border-charcoal bg-orange py-5 text-charcoal">
         <Marquee items={together} baseVelocity={1.6} />
       </section>
 
@@ -68,7 +68,7 @@ export default function AboutPage() {
           ].map(({ t, I, d, cls, sub }, i) => (
             <Reveal key={t} delay={i * 0.12}>
               <article className={`card-offset group relative h-full overflow-hidden p-8 md:p-12 ${cls}`}>
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-orange text-white transition-transform duration-500 group-hover:rotate-12"><I className="h-6 w-6" aria-hidden /></span>
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-orange text-charcoal transition-transform duration-500 group-hover:rotate-12"><I className="h-6 w-6" aria-hidden /></span>
                 <h2 className={`mt-8 font-display text-[30px] font-extrabold md:text-[36px] ${i === 0 ? "!text-cream" : ""}`}>{t}</h2>
                 <p className={`mt-4 font-display text-[20px] font-semibold leading-snug md:text-[24px] ${sub}`}>“{d}”</p>
               </article>

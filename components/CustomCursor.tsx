@@ -44,7 +44,7 @@ export function CustomCursor() {
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[90]">
       <motion.div className="absolute left-0 top-0" style={{ x: rx, y: ry }}>
         <motion.div
-          className={`grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full ${mode === "view" ? "bg-orange text-white" : "border-[1.5px] border-orange/70"}`}
+          className={`grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full ${mode === "view" ? "bg-orange text-charcoal" : "border-[1.5px] border-orange/70"}`}
           animate={{ width: size, height: size, opacity: 1 }}
           transition={{ type: "spring", stiffness: 300, damping: 24 }}
         >
@@ -58,7 +58,7 @@ export function CustomCursor() {
         </motion.div>
       </motion.div>
       <motion.svg className="absolute left-0 top-0" style={{ x, y }} width="18" height="18" viewBox="0 0 18 18">
-        <path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill={mode === "view" ? "transparent" : "#1F5BFF"} stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" />
+        <path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill={mode === "view" ? "transparent" : "#FFCC00"} stroke="#0A0A0A" strokeWidth="1.2" strokeLinejoin="round" />
       </motion.svg>
     </div>
   );
