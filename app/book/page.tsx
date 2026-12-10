@@ -49,7 +49,7 @@ export default function BookPage() {
             </Reveal>
           </div>
           <Reveal delay={0.1}>
-            <div className="rounded-[28px] border-[1.5px] border-charcoal bg-cream-soft p-6 shadow-[10px_10px_0_0_#FFCC00] md:p-10">
+            <div className="rounded-[28px] border-[1.5px] border-charcoal bg-cream-soft p-6 shadow-[10px_10px_0_0_#FFD400] md:p-10">
               <h2 className="font-display text-[28px] font-extrabold">Request your session</h2>
               <p className="mt-1.5 text-[15px] text-muted">Times are shown in Indian Standard Time (IST).</p>
               <div className="mt-8"><BookingForm /></div>

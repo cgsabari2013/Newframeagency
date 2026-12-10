@@ -17,7 +17,7 @@
   }
   body {
     @apply bg-cream font-sans text-charcoal antialiased;
-    background-image: linear-gradient(180deg, #FAFAF7, #FFFFFF);
+    background-image: linear-gradient(180deg, #FAFAF8, #FFFFFF);
     overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
@@ -27,9 +27,9 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  ::selection { background: #FFCC00; color: #0A0A0A; }
+  ::selection { background: #FFD400; color: #111111; }
   :focus-visible {
-    outline: 2px solid #0A0A0A;
+    outline: 2px solid #111111;
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -69,8 +69,8 @@
   }
   .grid-lines {
     background-image:
-      linear-gradient(to right, rgba(121, 12, 19, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(121, 12, 19, 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 17, 17, 0.05) 1px, transparent 1px);
     background-size: 44px 44px;
   }
   .field {
@@ -88,14 +88,14 @@
 
 @layer utilities {
   .hl {
-    background-image: linear-gradient(transparent 58%, #FFCC00 58%, #FFCC00 92%, transparent 92%);
+    background-image: linear-gradient(transparent 58%, #FFD400 58%, #FFD400 92%, transparent 92%);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     padding-inline: 0.04em;
   }
-  [data-tone="dark"] .hl { background-image: none; color: #FFDD33; }
+  [data-tone="dark"] .hl { background-image: none; color: #FFD400; }
   .text-gradient {
-    background: linear-gradient(135deg, #0A0A0A, #FFCC00);
+    background: linear-gradient(135deg, #111111, #FFD400);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

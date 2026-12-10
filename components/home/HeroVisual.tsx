@@ -44,11 +44,10 @@ export function HeroVisual() {
           initial={{ clipPath: "inset(100% 0 0 0)" }} animate={{ clipPath: "inset(0% 0 0 0)" }} transition={{ duration: 1.1, delay: 0.2, ease: [0.77, 0, 0.18, 1] }}
         >
           <div className="dash-stripes absolute -left-[10%] top-[8%] h-[30%] w-[60%] rotate-12 text-orange/25 [mask-image:radial-gradient(closest-side,#000,transparent)]" />
-          <div className="absolute -bottom-[20%] -right-[20%] h-[70%] w-[90%] rounded-full bg-orange/35 blur-[6cqw]" />
           {/* open "frame" brand motif drawing itself */}
           <svg viewBox="0 0 100 100" className="absolute left-[18%] top-[16%] w-[64%] overflow-visible" aria-hidden>
             <motion.path
-              d="M30 8 H92 V92 H60" fill="none" stroke="#FAFAF7" strokeOpacity=".22" strokeWidth="3" strokeLinecap="square"
+              d="M30 8 H92 V92 H60" fill="none" stroke="#FAFAF8" strokeOpacity=".22" strokeWidth="3" strokeLinecap="square"
               initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.9, ease: "easeInOut" }}
             />
           </svg>
@@ -60,7 +59,7 @@ export function HeroVisual() {
         <motion.div initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", delay: 1.1, stiffness: 120, damping: 14 }} className="relative h-full w-full rounded-full bg-cream shadow-soft">
           <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden>
             <defs><path id="badgePath" d="M50 50 m-37 0 a37 37 0 1 1 74 0 a37 37 0 1 1 -74 0" /></defs>
-            <text fontSize="9.6" fontWeight="800" letterSpacing="2.6" fill="#0A0A0A" fontFamily="Plus Jakarta Sans Variable, sans-serif">
+            <text fontSize="9.6" fontWeight="800" letterSpacing="2.6" fill="#111111" fontFamily="Plus Jakarta Sans Variable, sans-serif">
               <textPath href="#badgePath">DESIGN • MARKETING • GROWTH •</textPath>
             </text>
           </svg>
@@ -71,15 +70,15 @@ export function HeroVisual() {
 
       {/* 3D forms */}
       <Layer depth={-18} sx={sx} sy={sy} className="absolute right-[4%] top-[30%] z-10 h-[11cqw] w-[11cqw]">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.4, type: "spring" }} className="h-full w-full animate-float rounded-full bg-[radial-gradient(circle_at_32%_28%,#FFF1B3_0%,#FFDD33_28%,#FFCC00_55%,#0A0A0A_100%)] shadow-[0_2cqw_4cqw_-1cqw_rgba(0,0,0,.55)]" />
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.4, type: "spring" }} className="h-full w-full animate-float rounded-full border-[0.7cqw] border-charcoal bg-orange" />
       </Layer>
       <Layer depth={-10} sx={sx} sy={sy} className="absolute bottom-[2%] left-[40%] z-0 h-[14cqw] w-[14cqw]">
         <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.6, type: "spring" }} className="h-full w-full animate-float-slow">
-          <div className="h-full w-full rounded-full bg-[conic-gradient(from_200deg,#0A0A0A,#FFCC00,#FFF1B3,#FFCC00,#0A0A0A)] [mask:radial-gradient(circle,transparent_42%,#000_43%)] [transform:rotateX(62deg)]" />
+          <div className="h-full w-full rounded-full bg-orange [mask:radial-gradient(circle,transparent_42%,#000_43%)] [transform:rotateX(62deg)]" />
         </motion.div>
       </Layer>
       <Layer depth={22} sx={sx} sy={sy} className="absolute left-[8%] top-[4%] z-10 h-[6cqw] w-[6cqw]">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1, rotate: 45 }} transition={{ delay: 1.5, type: "spring" }} className="h-full w-full animate-float rounded-[1.2cqw] bg-gradient-to-br from-burgundy-rich to-burgundy-deep shadow-[0.8cqw_0.8cqw_0_#FFCC00]" />
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1, rotate: 45 }} transition={{ delay: 1.5, type: "spring" }} className="h-full w-full animate-float rounded-[1.2cqw] bg-gradient-to-br from-burgundy-rich to-burgundy-deep shadow-[0.8cqw_0.8cqw_0_#FFD400]" />
       </Layer>
 
       {/* browser — website building itself */}
@@ -168,7 +167,7 @@ function BrowserBuild() {
               {step === 5 && <motion.span className="absolute inset-0 rounded-full border-[0.4cqw] border-orange" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 1.6, opacity: 0 }} transition={{ duration: 0.7 }} />}
             </motion.span>
           </div>
-          <motion.div className="relative overflow-hidden rounded-[1.6cqw] bg-gradient-to-br from-orange-glow to-burgundy" animate={{ clipPath: on(3) ? "inset(0% 0 0 0 round 1.6cqw)" : "inset(100% 0 0 0 round 1.6cqw)" }} transition={{ duration: 0.6 }}>
+          <motion.div className="relative overflow-hidden rounded-[1.6cqw] bg-orange" animate={{ clipPath: on(3) ? "inset(0% 0 0 0 round 1.6cqw)" : "inset(100% 0 0 0 round 1.6cqw)" }} transition={{ duration: 0.6 }}>
             <div className="absolute bottom-[12%] left-[12%] h-[40%] w-[40%] rounded-full bg-cream/30" />
             <div className="absolute right-[10%] top-[12%] h-[34%] w-[24%] rounded-t-full bg-cream/70" />
             <div className="h-[19cqw]" />
@@ -197,12 +196,12 @@ function AnalyticsCard() {
       </div>
       <svg viewBox="0 0 100 60" className="mt-[1.6cqw] w-full overflow-visible" aria-hidden>
         <defs>
-          <linearGradient id="hv-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FFCC00" stopOpacity=".35" /><stop offset="1" stopColor="#FFCC00" stopOpacity="0" /></linearGradient>
+          <linearGradient id="hv-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FFD400" stopOpacity=".35" /><stop offset="1" stopColor="#FFD400" stopOpacity="0" /></linearGradient>
         </defs>
         {[15, 30, 45].map((y) => <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#111111" strokeOpacity=".07" strokeDasharray="2 3" />)}
         <motion.path d={`${path} V60 H0Z`} fill="url(#hv-area)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2, duration: 0.8 }} />
-        <motion.path d={path} fill="none" stroke="#0A0A0A" strokeWidth="2.4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 1.6, ease: "easeInOut" }} />
-        <motion.circle cx="100" cy="6" r="3.2" fill="#FFCC00" stroke="#fff" strokeWidth="1.4" initial={{ scale: 0 }} animate={{ scale: [0, 1.3, 1] }} transition={{ delay: 2.8, duration: 0.5 }} />
+        <motion.path d={path} fill="none" stroke="#111111" strokeWidth="2.4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1.2, duration: 1.6, ease: "easeInOut" }} />
+        <motion.circle cx="100" cy="6" r="3.2" fill="#FFD400" stroke="#fff" strokeWidth="1.4" initial={{ scale: 0 }} animate={{ scale: [0, 1.3, 1] }} transition={{ delay: 2.8, duration: 0.5 }} />
       </svg>
       <div className="mt-[1.4cqw] flex items-end gap-[0.9cqw]">
         {[30, 45, 38, 60, 72, 90].map((h, i) => (
@@ -233,7 +232,7 @@ function SocialPost() {
         </span>
         <span className="space-y-[0.6cqw]"><span className="block h-[1.2cqw] w-[10cqw] rounded-full bg-charcoal" /><span className="block h-[1cqw] w-[6cqw] rounded-full bg-charcoal/20" /></span>
       </div>
-      <div className="relative mt-[1.6cqw] grid aspect-[4/4.2] place-items-center overflow-hidden rounded-[1.4cqw] bg-[linear-gradient(160deg,#FFDD33,#FFCC00_45%,#0A0A0A)]">
+      <div className="relative mt-[1.6cqw] grid aspect-[4/4.2] place-items-center overflow-hidden rounded-[1.4cqw] bg-orange">
         <span className="absolute -left-[10%] top-[15%] h-[45%] w-[45%] rounded-full bg-cream/25" />
         <span className="absolute bottom-0 right-[8%] h-[55%] w-[34%] rounded-t-full bg-burgundy-deep/60" />
         <span className="relative grid h-[7cqw] w-[7cqw] place-items-center rounded-full bg-white/90 text-burgundy"><Play className="ml-[0.3cqw] h-[3cqw] w-[3cqw] fill-current" /></span>
@@ -259,7 +258,7 @@ function SocialPost() {
 }
 
 function BrandKit() {
-  const colors = ["#0A0A0A", "#FFCC00", "#FAFAF7", "#111111"];
+  const colors = ["#111111", "#FFD400", "#FAFAF8", "#111111"];
   return (
     <div className={`${card} p-[2cqw]`}>
       <div className="text-[1.7cqw] font-bold uppercase tracking-[0.12em] text-muted">Brand kit</div>

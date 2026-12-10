@@ -16,14 +16,12 @@ const benefits = [
 export function WhySection() {
   return (
     <section className="grain relative overflow-hidden bg-burgundy py-24 text-cream md:py-32">
-      <div aria-hidden className="pointer-events-none absolute -left-40 bottom-0 h-[500px] w-[500px] rounded-full bg-orange/25 blur-[140px]" />
       <div className="container relative grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
         <div className="relative mx-auto w-full max-w-[520px]">
           <div aria-hidden className="dash-stripes absolute -left-6 top-10 h-44 w-44 -rotate-6 text-orange/70 [mask-image:radial-gradient(closest-side,#000_60%,transparent)]" />
           <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-b-[28px] rounded-t-[260px] border-[2px] border-orange" />
-          <MaskReveal className="relative rounded-b-[28px] rounded-t-[260px] bg-burgundy-ink shadow-lift" color="#FFCC00">
+          <MaskReveal className="relative rounded-b-[28px] rounded-t-[260px] bg-burgundy-ink shadow-lift" color="#FFD400">
             <div className="relative aspect-[4/5] w-full">
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(255,204,0,.45),transparent_60%)]" />
               <FunnelViz className="absolute inset-x-[6%] bottom-[2%] top-[14%]" />
             </div>
           </MaskReveal>

@@ -30,7 +30,7 @@ export function Marquee({ items, baseVelocity = -2.2, className = "" }: { items:
       {items.map((t) => (
         <span key={t} className="flex items-center">
           <span className="whitespace-nowrap px-6 font-display text-[22px] font-extrabold uppercase tracking-[-0.01em] md:px-9 md:text-[30px]">{t}</span>
-          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden className="shrink-0 text-orange"><path d="M7 2H20V20H12" fill="none" stroke="currentColor" strokeWidth="3" /><rect x="3" y="8" width="7" height="7" fill="currentColor" /></svg>
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden className="shrink-0 opacity-90"><path d="M7 2H20V20H12" fill="none" stroke="currentColor" strokeWidth="3" /><rect x="3" y="8" width="7" height="7" fill="currentColor" /></svg>
         </span>
       ))}
     </div>

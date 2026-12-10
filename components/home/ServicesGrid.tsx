@@ -47,7 +47,7 @@ export function ServicesGrid() {
 }
 
 function BrandStrip() {
-  const sw = ["#FAFAF7", "#FFCC00", "#FFDD33", "#050505"];
+  const sw = ["#FAFAF8", "#FFD400", "#FFD400", "#111111"];
   return (
     <div className="flex items-center gap-4" aria-hidden>
       <span className="font-display text-[56px] font-extrabold leading-none tracking-tight text-cream">Aa</span>
@@ -64,7 +64,7 @@ function BrandStrip() {
 function EditTimeline() {
   const clips = [{ w: "28%", c: "bg-orange" }, { w: "18%", c: "bg-burgundy-rich" }, { w: "34%", c: "bg-orange-glow" }, { w: "20%", c: "bg-cream/40" }];
   return (
-    <div className="relative rounded-xl bg-black/30 p-3" aria-hidden>
+    <div className="relative rounded-xl bg-charcoal/30 p-3" aria-hidden>
       <div className="flex gap-1">{clips.map((c, i) => <span key={i} className={`h-7 rounded-md ${c.c}`} style={{ width: c.w }} />)}</div>
       <div className="mt-1 flex gap-1">{[40, 25, 35].map((w, i) => <span key={i} className="h-3 rounded bg-cream/20" style={{ width: `${w}%` }} />)}</div>
       <motion.span className="absolute bottom-1 top-1 w-[2px] bg-white shadow-[0_0_10px_#fff]" initial={{ left: "4%" }} animate={{ left: ["4%", "96%"] }} transition={{ duration: 4, repeat: Infinity, ease: "linear" }}>

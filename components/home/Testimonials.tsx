@@ -27,12 +27,12 @@ export function Testimonials() {
   const onDrag = (_: unknown, info: PanInfo) => { if (info.offset.x < -60) go(1); else if (info.offset.x > 60) go(-1); };
 
   return (
-    <section id="testimonials" className="relative overflow-hidden bg-cream-peach py-24 md:py-32" aria-roledescription="carousel" aria-label="Client testimonials">
+    <section id="testimonials" className="relative overflow-hidden bg-orange py-24 md:py-32" aria-roledescription="carousel" aria-label="Client testimonials">
       <div className="container">
         <SectionHeading eyebrow="Testimonials" title="Good Relationships. Better Results." highlight={["Better"]} />
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="relative mx-auto w-full max-w-[340px]">
-            <div aria-hidden className="dash-stripes absolute -left-8 -top-6 h-32 w-32 text-orange/60 [mask-image:radial-gradient(closest-side,#000_60%,transparent)]" />
+            <div aria-hidden className="dash-stripes absolute -left-8 -top-6 h-32 w-32 text-charcoal/25 [mask-image:radial-gradient(closest-side,#000_60%,transparent)]" />
             <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 rounded-[28px] border-[1.5px] border-charcoal bg-burgundy" />
             <AnimatePresence mode="wait">
               <motion.div key={i} initial={{ opacity: 0, rotate: -3, y: 20 }} animate={{ opacity: 1, rotate: 0, y: 0 }} exit={{ opacity: 0, rotate: 3, y: -20 }} transition={{ duration: 0.45 }}
@@ -50,7 +50,7 @@ export function Testimonials() {
               <motion.figure key={i} custom={dir} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.2} onDragEnd={onDrag}
                 initial={{ opacity: 0, x: dir * 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -60 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="cursor-grab active:cursor-grabbing">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-[12px] font-bold uppercase tracking-[0.12em] text-burgundy">Placeholder · {s.role}</span>
-                <Quote className="mt-6 h-10 w-10 fill-orange text-charcoal" aria-hidden />
+                <Quote className="mt-6 h-10 w-10 fill-charcoal text-charcoal" aria-hidden />
                 <blockquote className="mt-4 font-display text-[24px] font-bold leading-snug tracking-tight text-charcoal md:text-[32px]">“{s.quote}”</blockquote>
                 <figcaption className="mt-8">
                   <span className="block font-display text-lg font-extrabold text-burgundy">{s.name}</span>

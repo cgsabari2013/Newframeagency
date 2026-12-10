@@ -30,10 +30,9 @@ export function FinalCTA({ title = "Ready to Build Something Remarkable?", text 
       <div className="container">
         <div className="relative overflow-hidden rounded-[36px] border-[1.5px] border-charcoal bg-burgundy-deep px-6 py-16 text-center text-white shadow-offset-lg md:px-16 md:py-24">
           <div aria-hidden className="grid-lines absolute inset-0 opacity-30 [filter:invert(1)]" />
-          <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-orange/25 blur-[120px]" />
           <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-10 -top-10 h-44 w-44 animate-spin-slow opacity-70 md:h-56 md:w-56">
             <defs><path id="ctaCircle" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0" /></defs>
-            <text fontSize="15" fontWeight="800" letterSpacing="5" fill="#FAFAF7" fontFamily="Plus Jakarta Sans Variable, sans-serif"><textPath href="#ctaCircle">FROM IDEA TO IMPACT • FROM IDEA TO IMPACT •</textPath></text>
+            <text fontSize="15" fontWeight="800" letterSpacing="5" fill="#FAFAF8" fontFamily="Plus Jakarta Sans Variable, sans-serif"><textPath href="#ctaCircle">FROM IDEA TO IMPACT • FROM IDEA TO IMPACT •</textPath></text>
           </svg>
 
           <ol className="relative mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-y-3" aria-label="Idea to impact">

@@ -33,7 +33,6 @@ export function Hero() {
   return (
     <section ref={ref} className="relative overflow-hidden pb-16 pt-[112px] md:pb-24 md:pt-[136px]">
       <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_70%_30%,#000_10%,transparent_70%)]" />
-      <div aria-hidden className="pointer-events-none absolute -right-32 top-10 h-[520px] w-[520px] rounded-full bg-orange/15 blur-[120px]" />
 
       <div className="container relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
         <motion.div style={{ y: textY }}>
@@ -102,7 +101,7 @@ function SelectionBox({ tag }: { tag: string }) {
         <span key={p} className={`absolute h-2 w-2 border-[1.5px] border-burgundy bg-cream ${p}`} />
       ))}
       <motion.span initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.25 }} className="absolute -bottom-3 -right-3 flex translate-x-full translate-y-full items-start">
-        <svg width="16" height="16" viewBox="0 0 18 18" className="-ml-1 -mt-1 shrink-0"><path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill="#FFCC00" stroke="#0A0A0A" strokeWidth="1.2" strokeLinejoin="round" /></svg>
+        <svg width="16" height="16" viewBox="0 0 18 18" className="-ml-1 -mt-1 shrink-0"><path d="M1 1l6.2 15.2 2.2-6.4 6.4-2.2z" fill="#FFD400" stroke="#111111" strokeWidth="1.2" strokeLinejoin="round" /></svg>
         <span className="mt-2.5 whitespace-nowrap rounded-[6px] rounded-tl-none bg-orange px-2 py-0.5 font-sans text-[12px] font-bold tracking-normal text-charcoal shadow-btn">{tag}</span>
       </motion.span>
     </motion.span>
