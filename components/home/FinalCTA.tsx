@@ -3,9 +3,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Lightbulb, Compass, PenTool, Rocket, Sparkles } from "lucide-react";
 import { Button } from "../ui/Button";
-import { WhatsAppIcon } from "../ui/BrandIcons";
+import { EnquiryButton } from "../EnquiryButton";
 import { SplitWords } from "../ui/SplitWords";
-import { whatsappLink } from "@/lib/site";
 
 const seq = [
   { t: "Idea", I: Lightbulb },
@@ -56,8 +55,8 @@ export function FinalCTA({ title = "Ready to Build Something Remarkable?", text 
           <h2 className="h-display relative mx-auto mt-10 max-w-3xl text-[38px] !text-white sm:text-[52px] md:text-[64px]"><SplitWords text={title} /></h2>
           <p className="relative mx-auto mt-5 max-w-xl text-[18px] text-white/85">{text}</p>
           <div className="relative mt-10 flex flex-wrap justify-center gap-3">
-            <Button href="/contact/" variant="light" size="lg">Start a Project</Button>
-            <Button href={whatsappLink("Hi NewFrame! I'd like to start a project.")} variant="dark" size="lg" icon={<WhatsAppIcon className="h-[18px] w-[18px]" />}>Chat on WhatsApp</Button>
+            <EnquiryButton type="project" variant="primary" size="lg">Start a Project</EnquiryButton>
+            <Button href="/contact/" variant="light" size="lg">Contact Us</Button>
           </div>
         </div>
       </div>

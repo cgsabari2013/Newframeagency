@@ -1,9 +1,8 @@
 import { Check, CalendarDays } from "lucide-react";
 import { SectionHeading } from "../ui/SectionHeading";
-import { Button } from "../ui/Button";
+import { EnquiryButton } from "../EnquiryButton";
 import { Reveal } from "../ui/Reveal";
-import { EnquiryForm } from "../forms/EnquiryForm";
-import { sessionFields } from "@/lib/forms";
+import { LeadForm } from "../forms/LeadForm";
 
 export function BookSession() {
   return (
@@ -19,16 +18,15 @@ export function BookSession() {
                 <li key={t} className="flex items-center gap-3"><span className="grid h-6 w-6 place-items-center rounded-full bg-orange/20 text-orange-glow"><Check className="h-3.5 w-3.5" strokeWidth={3} /></span>{t}</li>
               ))}
             </ul>
-            <div className="mt-9"><Button href="/book/" size="lg" icon={<CalendarDays className="h-[18px] w-[18px]" />}>Book Your 1-to-1 Session</Button></div>
+            <div className="mt-9"><EnquiryButton type="booking" size="lg" icon={<CalendarDays className="h-[18px] w-[18px]" />}>Book Your 1-to-1 Session</EnquiryButton></div>
           </Reveal>
         </div>
         <Reveal delay={0.1}>
           <div className="rounded-[28px] border-[1.5px] border-charcoal bg-cream p-6 text-charcoal shadow-[10px_10px_0_0_#FFD400] md:p-10">
             <h3 className="font-display text-[24px] font-extrabold">Request a consultation</h3>
-            <p className="mt-1.5 text-[15px] text-muted">Share a few details and we&apos;ll get back to you to arrange a time.</p>
+            <p className="mt-1.5 text-[15px] text-muted">Share a few details — your enquiry comes straight to our team.</p>
             <div className="mt-7">
-              <EnquiryForm fields={sessionFields} formName="Consultation request (homepage)" submitLabel="Request a Consultation"
-                note="Fields marked * are required. Meeting times are confirmed manually." successNote="We'll contact you to confirm a meeting time — nothing is booked until we confirm it with you." />
+              <LeadForm formType="consultation" submitLabel="Request a Consultation" />
             </div>
           </div>
         </Reveal>

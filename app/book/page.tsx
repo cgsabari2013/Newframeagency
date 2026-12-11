@@ -2,8 +2,14 @@ import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { BookingForm } from "@/components/ContactForms";
 import { Reveal } from "@/components/ui/Reveal";
-import { consultationTopics } from "@/lib/forms";
-import { site, whatsappLink } from "@/lib/site";
+const consultationTopics = [
+  "Branding Consultation",
+  "Digital Marketing Consultation",
+  "Social Media Strategy",
+  "Website & UI/UX Consultation",
+  "Performance Marketing",
+  "General Business Discussion",
+];
 import { Send, PhoneCall, CalendarCheck2, Info } from "lucide-react";
 
 export const metadata = pageMeta({
@@ -14,7 +20,7 @@ export const metadata = pageMeta({
 
 const steps = [
   { I: Send, t: "Send your request", d: "Pick a topic and your preferred date and time." },
-  { I: PhoneCall, t: "We confirm personally", d: "Our team contacts you by email or WhatsApp to confirm a slot." },
+  { I: PhoneCall, t: "We confirm personally", d: "Our team contacts you by email or phone to confirm a slot." },
   { I: CalendarCheck2, t: "Meet & plan", d: "A focused conversation about your goals and next steps." },
 ];
 
@@ -40,9 +46,8 @@ export default function BookPage() {
               <div className="mt-8 rounded-2xl border border-burgundy/15 bg-white/70 p-5">
                 <p className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-charcoal/80">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-burgundy-rich" aria-hidden />
-                  Online calendar booking isn&apos;t connected yet, so sessions are confirmed manually. Submitting this form sends a request — it does not reserve a time until we confirm it with you.
+                  Sessions are confirmed personally by our team. Submitting this form saves your request and notifies us — it does not reserve a time until we confirm it with you.
                 </p>
-                <p className="mt-4 text-[14px] text-muted">Prefer to chat? <a className="font-bold text-burgundy underline decoration-orange underline-offset-4" href={whatsappLink("Hi NewFrame! I'd like to book a 1-to-1 session.")} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay}</a></p>
               </div>
               <h2 className="mt-10 text-[13px] font-bold uppercase tracking-[0.16em] !text-burgundy-rich">Topics we can cover</h2>
               <ul className="mt-4 flex flex-wrap gap-2">{consultationTopics.map((t) => <li key={t} className="rounded-full border border-burgundy/15 bg-white/60 px-3.5 py-1.5 text-[13.5px] font-semibold text-burgundy">{t}</li>)}</ul>

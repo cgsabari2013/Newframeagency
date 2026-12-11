@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { ProjectVisual } from "@/components/visuals/ProjectVisual";
 import { Reveal, MaskReveal } from "@/components/ui/Reveal";
 import { SplitWords } from "@/components/ui/SplitWords";
-import { Button } from "@/components/ui/Button";
+import { EnquiryButton } from "@/components/EnquiryButton";
 import { ArrowLeft, ArrowUpRight, Check, Info } from "lucide-react";
 
 export function generateStaticParams() {
@@ -123,7 +123,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </div>
             <div className="aspect-[16/10] overflow-hidden rounded-[20px] border-[1.5px] border-cream/20"><ProjectVisual kind={next.visual} tone={next.tone} /></div>
           </Link>
-          <div className="mt-14 flex justify-center"><Button href="/contact/">Start a Project Like This</Button></div>
+          <div className="mt-14 flex justify-center"><EnquiryButton type="project">Start a Project Like This</EnquiryButton></div>
         </div>
       </section>
     </article>

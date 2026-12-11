@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform, LayoutGroup } from "
 import { useEffect, useRef, useState } from "react";
 import { PenTool, Megaphone, TrendingUp, ArrowDown } from "lucide-react";
 import { Button } from "../ui/Button";
+import { EnquiryButton } from "../EnquiryButton";
 import { ScrambleText } from "../ui/ScrambleText";
 import { HeroVisual } from "./HeroVisual";
 
@@ -71,7 +72,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.7 }} className="mt-9 flex flex-wrap gap-3">
-            <Button href="/contact/" size="lg">Let&apos;s Talk</Button>
+            <EnquiryButton type="consultation" size="lg">Let&apos;s Talk</EnquiryButton>
             <Button href="/work/" size="lg" variant="secondary" icon={<ArrowDown className="h-[18px] w-[18px] -rotate-90" />}>Explore Our Work</Button>
           </motion.div>
 

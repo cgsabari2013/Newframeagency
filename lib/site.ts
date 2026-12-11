@@ -15,7 +15,7 @@ export const site = {
 
   // TODO: confirm the number. As supplied it has 9 digits after +91 (Indian mobiles have 10).
   phoneDisplay: "+91 68807 5750",
-  whatsappNumber: "91688075750", // digits only, used for https://wa.me/<number>
+  phoneHref: "tel:+91688075750",
 
   // TODO: add the official business email. Email links appear across the site automatically once set.
   email: "",
@@ -38,10 +38,7 @@ export const site = {
     youtube: "",
   },
 
-  // Optional form backend (Formspree, Web3Forms, Getform, your own API…).
-  // Set NEXT_PUBLIC_FORM_ENDPOINT at build time. Without it, forms hand the enquiry to WhatsApp
-  // and say so honestly — they never show a fake "sent" message.
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
+  // Enquiries are handled by /api/enquiry (Supabase + Resend). See SETUP-LEADS.md.
 };
 
 export const nav = [
@@ -52,8 +49,6 @@ export const nav = [
   { href: "/contact/", label: "Contact" },
 ];
 
-export const whatsappLink = (text?: string) =>
-  `https://wa.me/${site.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 export const mapQuery = encodeURIComponent(
   "2/160 Raju Nagar, Chinnampalayam, Pollachi, Coimbatore, Tamil Nadu 642003"

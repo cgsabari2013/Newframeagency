@@ -3,10 +3,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { nav, site, whatsappLink } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 import { Logo } from "./ui/Logo";
-import { Button } from "./ui/Button";
-import { WhatsAppIcon } from "./ui/BrandIcons";
+import { EnquiryButton } from "./EnquiryButton";
 import { Calendar } from "lucide-react";
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
@@ -57,7 +56,7 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">
-              <Button href="/book/" size="sm" icon={<Calendar className="h-4 w-4" />}>Book a Session</Button>
+              <EnquiryButton type="booking" size="sm" icon={<Calendar className="h-4 w-4" />}>Book a Session</EnquiryButton>
             </div>
             <button
               type="button"
@@ -89,7 +88,7 @@ export function Header() {
             <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 opacity-60" />
             <nav aria-label="Mobile" className="container relative flex-1 overflow-y-auto">
               <ul className="divide-y divide-burgundy/10 border-y border-burgundy/10">
-                {[...nav, { href: "/book/", label: "Book a Session" }].map((n, i) => (
+                {nav.map((n, i) => (
                   <motion.li key={n.href} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.06, duration: 0.5 }}>
                     <Link href={n.href} onClick={() => setOpen(false)} className={`flex items-center justify-between py-4 font-display text-[30px] font-extrabold tracking-tight ${isActive(path, n.href) ? "text-burgundy-rich" : "text-burgundy"}`}>
                       {n.label}
@@ -99,11 +98,9 @@ export function Header() {
                 ))}
               </ul>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-8 flex flex-col gap-3 pb-10">
-                <a href={whatsappLink("Hi NewFrame! I'd like to talk about a project.")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-semibold text-burgundy">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-[#25D366] text-white"><WhatsAppIcon className="h-5 w-5" /></span>
-                  WhatsApp {site.phoneDisplay}
-                </a>
+                <EnquiryButton type="booking" size="lg" icon={<Calendar className="h-[18px] w-[18px]" />} onOpen={() => setOpen(false)}>Book a Session</EnquiryButton>
                 <p className="text-sm text-muted">{site.tagline}</p>
+                <a href={site.phoneHref} className="text-sm font-semibold text-burgundy">Call {site.phoneDisplay}</a>
               </motion.div>
             </nav>
           </motion.div>

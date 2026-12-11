@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 import { JsonLd, localBusinessJsonLd } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { EnquiryProvider } from "@/components/EnquiryProvider";
 import { CustomCursor } from "@/components/CustomCursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Providers } from "@/components/Providers";
@@ -49,12 +49,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd data={localBusinessJsonLd()} />
         <Providers>
-          <ScrollProgress />
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          <WhatsAppFloat />
-          <CustomCursor />
+          <EnquiryProvider>
+            <ScrollProgress />
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+            <CustomCursor />
+          </EnquiryProvider>
         </Providers>
       </body>
     </html>

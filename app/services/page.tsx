@@ -3,7 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { ServiceAccordion } from "@/components/ServiceAccordion";
 import { Process } from "@/components/home/Process";
 import { FinalCTA } from "@/components/home/FinalCTA";
-import { Button } from "@/components/ui/Button";
+import { EnquiryButton } from "@/components/EnquiryButton";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata = pageMeta({
@@ -19,8 +19,8 @@ export default function ServicesPage() {
       <PageHero eyebrow="Our services" title="Everything You Need to Build, Market and Grow." highlight={["Grow."]}
         text="Ten connected service areas — from your first logo to your next lead-generation campaign. Choose one, or let us bring them together into a single growth plan.">
         <Reveal delay={0.3} className="mt-9 flex flex-wrap gap-3">
-          <Button href="/book/">Book a 1-to-1 Session</Button>
-          <Button href="/contact/" variant="secondary">Get a Quote</Button>
+          <EnquiryButton type="booking">Book a 1-to-1 Session</EnquiryButton>
+          <EnquiryButton type="project" variant="secondary">Get a Quote</EnquiryButton>
         </Reveal>
       </PageHero>
       <ServiceAccordion />

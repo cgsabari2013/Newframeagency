@@ -1,34 +1,36 @@
 # NewFrame Agency — Website
 
-Next.js 15 · TypeScript · Tailwind CSS · Framer Motion · Lucide. It builds to a fully static site, so you can host it anywhere (Hostinger, cPanel, Vercel, Netlify).
+Next.js 15 · TypeScript · Tailwind CSS · Framer Motion · Lucide. It is hosted on Vercel, with a server route (`/api/enquiry`) for lead capture: Supabase stores the leads and Resend sends the emails.
 
 ## Run it
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # static site generated in /out
+npm run build && npm start
 ```
 
-Deploy: upload the contents of `out/` to your host's `public_html`, or push the repo to Vercel or Netlify.
+Deploy: push to the GitHub repo connected to Vercel. **Lead capture setup: see [SETUP-LEADS.md](SETUP-LEADS.md).**
 
 ## Before launch: edit `lib/site.ts`
 
 | Setting | What to do |
 |---|---|
 | `url` | Your real domain, or set `NEXT_PUBLIC_SITE_URL`. It is used for canonical URLs, the sitemap, Open Graph and structured data. |
-| `phoneDisplay` / `whatsappNumber` | **Check the number.** As supplied it has 9 digits after +91, but Indian mobile numbers have 10. |
-| `email` | Add the official email. Email links appear on the site automatically once it's set. |
+| `phoneDisplay` / `phoneHref` | **Check the number.** As supplied it has 9 digits after +91, but Indian mobile numbers have 10. |
+| `email` | Add the official email to show on the site. Enquiries are delivered to `NEWFRAME_RECEIVING_EMAIL` (see SETUP-LEADS.md). |
 | `social` | Paste your Instagram, Facebook, LinkedIn and YouTube URLs. Until you do, the icons show as "coming soon". |
 
-## Forms
+## Forms and leads
 
-The forms check every field before they send. They never show a fake "sent" message.
+Every CTA (Request Consultation, Book a Session, Start a Project, Enquire About This Service) opens the site's own enquiry form. Forms post to `/api/enquiry`, which:
 
-- **No backend (default):** after validation, the visitor is told plainly that nothing has been sent yet. They get a WhatsApp button with all their details already filled in.
-- **With a backend:** set `NEXT_PUBLIC_FORM_ENDPOINT` to a Formspree, Web3Forms or Getform endpoint (or your own API) and rebuild. Forms then post JSON and show a real success message.
+1. validates the enquiry on the server;
+2. checks the spam honeypot;
+3. saves the lead to Supabase;
+4. emails you the enquiry, and emails the customer an acknowledgement.
 
-The booking page always says that sessions are confirmed manually. When you add a calendar tool such as Cal.com or Calendly, update `/book`.
+There are no WhatsApp redirects. Setup and environment variables are in [SETUP-LEADS.md](SETUP-LEADS.md).
 
 ## Replace placeholder content
 

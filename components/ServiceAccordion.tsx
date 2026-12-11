@@ -5,10 +5,9 @@ import { Plus, Check } from "lucide-react";
 import { services } from "@/lib/services";
 import type { VisualKind } from "@/lib/projects";
 import { ServiceIcon } from "./ui/ServiceIcon";
-import { Button } from "./ui/Button";
-import { WhatsAppIcon } from "./ui/BrandIcons";
+import { EnquiryButton } from "./EnquiryButton";
+import { CalendarDays } from "lucide-react";
 import { ProjectVisual } from "./visuals/ProjectVisual";
-import { whatsappLink } from "@/lib/site";
 
 const visualFor: Record<string, VisualKind> = { brand: "brand", social: "social", ads: "ads", seo: "web", web: "web", video: "video", content: "print", email: "app", influencer: "social", strategy: "ads" };
 const toneFor = ["burgundy", "peach", "orange", "sand", "charcoal", "charcoal", "peach", "burgundy", "orange", "sand"] as const;
@@ -81,8 +80,8 @@ export function ServiceAccordion() {
                             ))}
                           </ul>
                           <div className="mt-9 flex flex-wrap gap-3">
-                            <Button href={`/contact/?service=${s.slug}`}>Enquire About This Service</Button>
-                            <Button href={whatsappLink(`Hi NewFrame! I'd like to know more about ${s.title}.`)} variant="secondary" icon={<WhatsAppIcon className="h-[18px] w-[18px] text-[#1DA851]" />}>WhatsApp Enquiry</Button>
+                            <EnquiryButton type="service" service={s.title}>Enquire About This Service</EnquiryButton>
+                            <EnquiryButton type="booking" service={s.title} variant="secondary" icon={<CalendarDays className="h-[17px] w-[17px]" />}>Book a 1-to-1 Session</EnquiryButton>
                           </div>
                         </div>
                         <div className="relative hidden lg:block">
