@@ -33,7 +33,6 @@ export function localBusinessJsonLd() {
     url: site.url,
     logo: `${site.url}/brand/logo-full.png`,
     image: `${site.url}/og-image.jpg`,
-    telephone: site.phoneDisplay.replace(/\s/g, ""),
     ...(site.email ? { email: site.email } : {}),
     address: {
       "@type": "PostalAddress",

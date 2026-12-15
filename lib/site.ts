@@ -12,8 +12,6 @@ export const site = {
   description:
     "NewFrame is a creative and digital marketing agency in Pollachi, Coimbatore — branding, social media, performance marketing, SEO, websites and video for ambitious businesses in India and beyond.",
 
-  phoneDisplay: "+91 96880 75750",
-  phoneHref: "tel:+919688075750",
 
   email: "contact.newframeagency@gmail.com",
 

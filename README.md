@@ -17,7 +17,6 @@ Deploy: push to the GitHub repo connected to Vercel. **Lead capture setup: see [
 | Setting | What to do |
 |---|---|
 | `url` | Your real domain, or set `NEXT_PUBLIC_SITE_URL`. It is used for canonical URLs, the sitemap, Open Graph and structured data. |
-| `phoneDisplay` / `phoneHref` | +91 96880 75750 |
 | `email` | contact.newframeagency@gmail.com (shown on the site). Enquiries go to `NEWFRAME_RECEIVING_EMAIL`. |
 | `social` | Paste your Instagram, Facebook, LinkedIn and YouTube URLs. Until you do, the icons show as "coming soon". |
 

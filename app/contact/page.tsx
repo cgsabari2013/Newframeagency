@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/ContactForms";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { Reveal } from "@/components/ui/Reveal";
 import { site, mapQuery } from "@/lib/site";
-import { MapPin, Mail, ArrowUpRight, Navigation, Phone } from "lucide-react";
+import { MapPin, Mail, ArrowUpRight, Navigation } from "lucide-react";
 
 export const metadata = pageMeta({
   title: "Contact — Digital Marketing Agency in Pollachi, Coimbatore",
@@ -22,20 +22,12 @@ export default function ContactPage() {
         <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="space-y-5">
             <Reveal>
-              <a href={site.phoneHref}
-                className="group card-offset flex items-center gap-5 bg-orange p-6 text-charcoal hover:-translate-x-1 hover:-translate-y-1 hover:shadow-offset-lg">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-charcoal text-orange"><Phone className="h-6 w-6" aria-hidden /></span>
-                <span className="flex-1"><span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-charcoal/70">Call us</span><span className="block whitespace-nowrap font-display text-[22px] font-extrabold">{site.phoneDisplay}</span></span>
-                <ArrowUpRight className="h-6 w-6 transition-transform group-hover:rotate-45" aria-hidden />
+              <a href={`mailto:${site.email}`}
+                className="group card-offset flex items-center gap-4 bg-orange p-5 text-charcoal sm:gap-5 sm:p-6 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-offset-lg">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-charcoal text-orange sm:h-14 sm:w-14"><Mail className="h-6 w-6" aria-hidden /></span>
+                <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-charcoal/70">Email us</span><span className="block font-display text-[16px] font-extrabold leading-snug sm:text-[19px]">{site.email.split("@")[0]}<wbr />@{site.email.split("@")[1]}</span></span>
+                <ArrowUpRight className="hidden h-6 w-6 shrink-0 transition-transform group-hover:rotate-45 sm:block" aria-hidden />
               </a>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <div className="card-offset flex items-center gap-5 bg-cream-soft p-6">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-cream-peach text-burgundy"><Mail className="h-6 w-6" aria-hidden /></span>
-                <span><span className="block text-[13px] font-bold uppercase tracking-[0.14em] text-burgundy-rich">Email</span>
-                  {site.email ? <a href={`mailto:${site.email}`} className="font-display text-[19px] font-bold text-burgundy hover:text-burgundy-rich">{site.email}</a> : <span className="font-display text-[18px] font-bold text-burgundy">Coming soon — use the form or call us</span>}
-                </span>
-              </div>
             </Reveal>
             <Reveal delay={0.12}>
               <div className="card-offset bg-burgundy p-6 text-cream">

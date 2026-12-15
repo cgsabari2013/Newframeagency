@@ -2,7 +2,7 @@ import Link from "next/link";
 import { nav, site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { SocialLinks } from "./ui/SocialLinks";
-import { MapPin, Mail, Phone, ArrowUpRight } from "lucide-react";
+import { MapPin, Mail, ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   const footerServices = services.filter((s) => s.footerLabel);
@@ -43,12 +43,6 @@ export function Footer() {
             <div className="col-span-2 sm:col-span-1">
               <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] !text-orange-glow">Contact</h2>
               <ul className="mt-5 space-y-4 text-[15px] text-cream/75">
-                <li>
-                  <a href={site.phoneHref} className="flex gap-3 hover:text-white">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange-glow" aria-hidden />
-                    <span>Phone<br /><span className="whitespace-nowrap font-semibold text-cream">{site.phoneDisplay}</span></span>
-                  </a>
-                </li>
                 <li className="flex gap-3">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange-glow" aria-hidden />
                   {site.email ? <a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a> : <span>Email address coming soon</span>}

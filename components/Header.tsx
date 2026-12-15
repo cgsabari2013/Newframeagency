@@ -100,7 +100,7 @@ export function Header() {
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }} className="mt-8 flex flex-col gap-3 pb-10">
                 <EnquiryButton type="booking" size="lg" icon={<Calendar className="h-[18px] w-[18px]" />} onOpen={() => setOpen(false)}>Book a Session</EnquiryButton>
                 <p className="text-sm text-muted">{site.tagline}</p>
-                <a href={site.phoneHref} className="text-sm font-semibold text-burgundy">Call {site.phoneDisplay}</a>
+                <a href={`mailto:${site.email}`} className="text-sm font-semibold text-burgundy">{site.email}</a>
               </motion.div>
             </nav>
           </motion.div>
