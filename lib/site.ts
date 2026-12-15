@@ -8,17 +8,14 @@ export const site = {
   legalName: "NEWFRAME AGENCY",
   tagline: "From Idea to Impact.",
   positioning: "Creative Design. Digital Marketing. Business Growth.",
-  // TODO: replace with the real domain (or set NEXT_PUBLIC_SITE_URL at build time).
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.newframeagency.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://newframeagency.com").replace(/\/$/, ""),
   description:
     "NewFrame is a creative and digital marketing agency in Pollachi, Coimbatore — branding, social media, performance marketing, SEO, websites and video for ambitious businesses in India and beyond.",
 
-  // TODO: confirm the number. As supplied it has 9 digits after +91 (Indian mobiles have 10).
-  phoneDisplay: "+91 68807 5750",
-  phoneHref: "tel:+91688075750",
+  phoneDisplay: "+91 96880 75750",
+  phoneHref: "tel:+919688075750",
 
-  // TODO: add the official business email. Email links appear across the site automatically once set.
-  email: "",
+  email: "connect.newframeagency@gmail.com",
 
   address: {
     lines: ["2/160 Raju Nagar,", "Chinnampalayam,", "Pollachi, Coimbatore,", "Tamil Nadu - 642003."],

@@ -1,5 +1,12 @@
 # Lead capture setup (Supabase + Resend)
 
+> **Status (Dec 2026): configured.**
+> - Supabase database `newframe-leads` is connected.
+> - Resend `newframe-email` is set up on `newframeagency.com`.
+> - Enquiries are sent to connect.newframeagency@gmail.com from hello@newframeagency.com.
+>
+> The steps below are kept for reference.
+
 Every form on the site posts to `/api/enquiry`. That server route:
 
 1. validates the enquiry again on the server (required fields, email and mobile format, allowed options);

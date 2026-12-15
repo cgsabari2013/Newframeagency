@@ -17,8 +17,8 @@ Deploy: push to the GitHub repo connected to Vercel. **Lead capture setup: see [
 | Setting | What to do |
 |---|---|
 | `url` | Your real domain, or set `NEXT_PUBLIC_SITE_URL`. It is used for canonical URLs, the sitemap, Open Graph and structured data. |
-| `phoneDisplay` / `phoneHref` | **Check the number.** As supplied it has 9 digits after +91, but Indian mobile numbers have 10. |
-| `email` | Add the official email to show on the site. Enquiries are delivered to `NEWFRAME_RECEIVING_EMAIL` (see SETUP-LEADS.md). |
+| `phoneDisplay` / `phoneHref` | +91 96880 75750 |
+| `email` | connect.newframeagency@gmail.com (shown on the site). Enquiries go to `NEWFRAME_RECEIVING_EMAIL`. |
 | `social` | Paste your Instagram, Facebook, LinkedIn and YouTube URLs. Until you do, the icons show as "coming soon". |
 
 ## Forms and leads
