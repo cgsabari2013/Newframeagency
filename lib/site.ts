@@ -15,7 +15,7 @@ export const site = {
   phoneDisplay: "+91 96880 75750",
   phoneHref: "tel:+919688075750",
 
-  email: "connect.newframeagency@gmail.com",
+  email: "contact.newframeagency@gmail.com",
 
   address: {
     lines: ["2/160 Raju Nagar,", "Chinnampalayam,", "Pollachi, Coimbatore,", "Tamil Nadu - 642003."],
