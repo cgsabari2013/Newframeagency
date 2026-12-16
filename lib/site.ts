@@ -40,14 +40,12 @@ export const site = {
 
   // TODO: paste your profile URLs. Empty entries render as inactive icons.
   social: {
+    // These also go into structured data (sameAs), so use the agency's own accounts, not personal profiles.
     instagram: "https://www.instagram.com/newframe.agency/",
     facebook: "https://www.facebook.com/profile.php?id=61597256147065",
-    linkedin: "https://www.linkedin.com/in/cgsabari/",
-    youtube: "",
+    linkedin: "https://www.linkedin.com/company/newframe-agency/",
+    youtube: "https://www.youtube.com/channel/UCLkMZ_GqjFIXZvbm9uftdJQ",
   },
-  // Only the agency's own accounts go into structured data (sameAs). The LinkedIn link above is a personal
-  // profile, so it is left out. Once there is a LinkedIn company page, use its URL and add "linkedin" here.
-  companyProfiles: ["instagram", "facebook"] as ("instagram" | "facebook" | "linkedin" | "youtube")[],
 
   // Enquiries are handled by /api/enquiry (Supabase + Resend). See SETUP-LEADS.md.
 };
