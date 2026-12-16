@@ -38,7 +38,7 @@ const start = [
 
 const faqs: Faq[] = [
   { q: "Where is NewFrame Agency located?", a: "Our address is 2/160 Raju Nagar, Chinnampalayam, Pollachi, Coimbatore, Tamil Nadu 642003. Please contact us to arrange a time before you travel." },
-  { q: "Do you only work with businesses in Pollachi?", a: "No. Pollachi is our base. We also offer our services to businesses in Coimbatore, the rest of India, Europe and the Gulf, and manage that work online." },
+  { q: "Do you only work with businesses in Pollachi?", a: "No. Pollachi is our base. We also offer our services to businesses in Coimbatore, the rest of India, the USA, Europe and the Gulf, and manage that work online." },
   { q: "Does a small local business need a website?", a: "Not always on day one. If most customers come from nearby, start with a complete Google Business Profile and good photos. A website becomes worthwhile when you need to explain your services, show products, take enquiries or reach buyers outside the area." },
   { q: "Should my content be in Tamil or English?", a: "Choose the language your customers use when they search and ask questions. Many local businesses need both, such as Tamil for social posts and English for product or export pages. We plan this with you before creating content." },
   { q: "How do I get a quote?", a: "Send an enquiry with your service, goal and approximate budget. We will reply by email, ask for any missing details and prepare a written proposal." },

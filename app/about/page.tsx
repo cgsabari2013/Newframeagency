@@ -23,7 +23,7 @@ const facts = [
   { t: "What we are", d: "A creative and digital marketing agency." },
   { t: "Based in", d: <>Chinnampalayam, <Link href="/digital-marketing-agency-pollachi/" className="font-semibold text-burgundy underline decoration-orange decoration-2 underline-offset-4">Pollachi</Link>, Coimbatore district, Tamil Nadu, India.</> },
   { t: "What we do", d: "Branding, UI/UX, websites, SEO, social media, paid ads, motion graphics, video, content and analytics." },
-  { t: "Who we serve", d: "Businesses in India, Europe, Saudi Arabia and the other Gulf countries." },
+  { t: "Who we serve", d: "Businesses in India, the USA, Europe, Saudi Arabia and the other Gulf countries." },
   { t: "Invoicing", d: "Indian rupees (INR) or US dollars (USD)." },
   { t: "Contact", d: <a href={`mailto:${site.email}`} className="break-all font-semibold text-burgundy underline decoration-orange decoration-2 underline-offset-4">{site.email}</a> },
 ];

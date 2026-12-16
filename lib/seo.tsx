@@ -37,7 +37,7 @@ export function pageMeta({ title, description, path, absoluteTitle = false, inde
 
 /** The single business record. Every other schema block points to it by @id. */
 export function organizationJsonLd() {
-  const profiles = Object.values(site.social).filter(Boolean);
+  const profiles = site.companyProfiles.map((k) => site.social[k]).filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "ProfessionalService"],

@@ -19,7 +19,7 @@ export function Footer() {
               <img src="/brand/wordmark.png" alt="NewFrame Agency" width={1015} height={177} className="ml-3 mt-2.5 h-7 w-auto" loading="lazy" />
             </Link>
             <p className="mt-6 max-w-xs font-display text-2xl font-bold tracking-tight text-cream">From Idea to <span className="text-orange-glow">Impact.</span></p>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-cream/60">A creative and digital marketing agency <Link href="/digital-marketing-agency-pollachi/" className="underline decoration-cream/30 underline-offset-4 transition hover:text-white hover:decoration-orange">based in Pollachi</Link>, Coimbatore — open to ambitious brands across India, Europe and the Gulf.</p>
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-cream/60">A creative and digital marketing agency <Link href="/digital-marketing-agency-pollachi/" className="underline decoration-cream/30 underline-offset-4 transition hover:text-white hover:decoration-orange">based in Pollachi</Link>, Coimbatore — open to ambitious brands across India, the USA, Europe and the Gulf.</p>
             <SocialLinks className="mt-6" />
           </div>
 
