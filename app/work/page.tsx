@@ -6,8 +6,9 @@ import { Info } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata = pageMeta({
-  title: "Our Work — Branding, Web Design & Campaign Portfolio",
-  description: "Explore NewFrame's portfolio of branding, graphic design, social media, website, UI/UX, video and advertising concepts.",
+  title: "Design & Marketing Concept Work | NewFrame",
+  description: "Explore NewFrame's sample concepts across branding, websites, UI/UX, social media, motion graphics, video and advertising.",
+  absoluteTitle: true,
   path: "/work/",
 });
 
@@ -23,6 +24,7 @@ export default function WorkPage() {
           </p>
         </Reveal>
       </PageHero>
+      <h2 className="sr-only">Sample projects</h2>
       <WorkGrid />
       <FinalCTA title="Your Project Could Be Next." text="Let's create work that your customers remember." />
     </>

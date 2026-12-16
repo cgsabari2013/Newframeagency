@@ -13,14 +13,12 @@ export const SERVICE_OPTIONS = [
   "Not sure yet — need advice",
 ];
 
-export const BUDGET_OPTIONS = [
-  "Under ₹25,000",
-  "₹25,000 – ₹75,000",
-  "₹75,000 – ₹2,00,000",
-  "₹2,00,000 – ₹5,00,000",
-  "Above ₹5,00,000",
-  "Not sure yet / let's discuss",
+export const BUDGET_UNSURE = "Not sure yet / let's discuss";
+export const BUDGET_GROUPS = [
+  { label: "Indian rupees (INR)", options: ["Under ₹25,000", "₹25,000 – ₹75,000", "₹75,000 – ₹2,00,000", "₹2,00,000 – ₹5,00,000", "Above ₹5,00,000"] },
+  { label: "US dollars (USD)", options: ["Under US$500", "US$500 – US$1,500", "US$1,500 – US$5,000", "Above US$5,000"] },
 ];
+export const BUDGET_OPTIONS = [...BUDGET_GROUPS.flatMap((g) => g.options), BUDGET_UNSURE];
 
 export const TIME_OPTIONS = [
   "Morning (10 AM – 12 PM IST)",
@@ -106,9 +104,9 @@ export function validateLead(raw: Partial<Record<keyof LeadInput, unknown>>, for
   else if (!EMAIL_RE.test(v.email)) e.email = "Please enter a valid email address.";
 
   const digits = v.phone.replace(/\D/g, "");
-  if (!v.phone) e.phone = "Please enter your mobile number.";
-  else if (!/^\+?[\d\s()-]+$/.test(v.phone) || digits.length < 10 || digits.length > 15)
-    e.phone = "Please enter a valid mobile number (10 digits, or include your country code).";
+  // Optional, but if a number is given it must be usable.
+  if (v.phone && (!/^\+?[\d\s()-]+$/.test(v.phone) || digits.length < 7 || digits.length > 15))
+    e.phone = "Please check the number and include your country code, for example +91 or +966.";
 
   if (!v.service) e.service = "Please choose the service you're interested in.";
   else if (!SERVICE_OPTIONS.includes(v.service)) e.service = "Please choose a service from the list.";

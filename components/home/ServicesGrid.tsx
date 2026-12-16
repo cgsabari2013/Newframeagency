@@ -3,6 +3,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/services";
+import { serviceHref } from "@/lib/service-links";
 import { SectionHeading } from "../ui/SectionHeading";
 import { ServiceIcon } from "../ui/ServiceIcon";
 import { Button } from "../ui/Button";
@@ -23,7 +24,7 @@ export function ServicesGrid() {
             const tone = i === 0 ? "bg-burgundy text-cream" : i === 5 ? "bg-charcoal text-cream" : "bg-cream-soft text-charcoal";
             return (
               <motion.article key={s.slug} variants={fadeUp} className={`${featured ? "md:col-span-2" : ""}`}>
-                <Link href={`/services/#${s.slug}`} className={`group card-offset relative flex h-full min-h-[290px] flex-col overflow-hidden p-6 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-offset-lg md:p-7 ${tone} ${!featured ? "hover:bg-white" : ""}`}>
+                <Link href={serviceHref(s.slug)} className={`group card-offset relative flex h-full min-h-[290px] flex-col overflow-hidden p-6 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-offset-lg md:p-7 ${tone} ${!featured ? "hover:bg-white" : ""}`}>
                   <div className="flex items-start justify-between gap-4">
                     <span className={`font-display text-[13px] font-bold tracking-[0.16em] ${featured ? "text-orange-glow" : "text-burgundy-rich"}`}>{s.no}</span>
                     <ServiceIcon k={s.icon} tile={featured ? "bg-white/10 text-cream" : "bg-cream text-burgundy group-hover:bg-burgundy group-hover:text-cream transition-colors"} />

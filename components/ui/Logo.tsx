@@ -15,6 +15,6 @@ export function Logo({ className = "", onClick }: { className?: string; onClick?
 export function LogoFull({ className = "" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/brand/logo-full.png" alt="NewFrame Agency — Design, Marketing, Growth. From Idea to Impact." width={1015} height={957} className={className} loading="lazy" />
+    <img src="/brand/logo-full.webp" alt="NewFrame Agency — Design, Marketing, Growth. From Idea to Impact." width={720} height={679} className={className} fetchPriority="high" />
   );
 }

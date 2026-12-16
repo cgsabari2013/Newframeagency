@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -10,12 +12,21 @@ import { LogoFull } from "@/components/ui/Logo";
 import { Eye, Target, Sparkles, ShieldCheck, Handshake, Lightbulb, HeartHandshake, RefreshCw } from "lucide-react";
 
 export const metadata = pageMeta({
-  title: "About Us — Creative & Digital Marketing Agency in Coimbatore",
-  description: "NewFrame Agency is a creative and digital marketing agency in Pollachi, Coimbatore helping businesses build their identity, strengthen their online presence and grow.",
+  title: "About NewFrame | Creative & Digital Agency in India",
+  description: "Meet NewFrame, a creative and digital marketing agency based in Pollachi, Tamil Nadu. See how we bring design, marketing and technology into one plan.",
+  absoluteTitle: true,
   path: "/about/",
 });
 
 const together = ["Creative Design", "Brand Building", "Digital Marketing", "Technology", "Strategic Thinking"];
+const facts = [
+  { t: "What we are", d: "A creative and digital marketing agency." },
+  { t: "Based in", d: <>Chinnampalayam, <Link href="/digital-marketing-agency-pollachi/" className="font-semibold text-burgundy underline decoration-orange decoration-2 underline-offset-4">Pollachi</Link>, Coimbatore district, Tamil Nadu, India.</> },
+  { t: "What we do", d: "Branding, UI/UX, websites, SEO, social media, paid ads, motion graphics, video, content and analytics." },
+  { t: "Who we serve", d: "Businesses in India, Europe, Saudi Arabia and the other Gulf countries." },
+  { t: "Invoicing", d: "Indian rupees (INR) or US dollars (USD)." },
+  { t: "Contact", d: <a href={`mailto:${site.email}`} className="break-all font-semibold text-burgundy underline decoration-orange decoration-2 underline-offset-4">{site.email}</a> },
+];
 const values = [
   { t: "Creativity", d: "Original ideas, crafted with care — never templates.", I: Sparkles },
   { t: "Integrity", d: "Honest advice, transparent work and no inflated promises.", I: ShieldCheck },
@@ -42,6 +53,20 @@ export default function AboutPage() {
 
       <section aria-label="What we bring together" className="border-y-[1.5px] border-charcoal bg-orange py-5 text-charcoal">
         <Marquee items={together} baseVelocity={1.6} />
+      </section>
+
+      <section className="pt-24 md:pt-32">
+        <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <h2 className="font-display text-[30px] font-extrabold leading-tight md:text-[42px]">NewFrame at a glance</h2>
+          <dl className="card-offset divide-y divide-charcoal/10 bg-cream-soft px-6 md:px-8">
+            {facts.map((f) => (
+              <div key={f.t} className="grid gap-1 py-5 sm:grid-cols-[150px_1fr] sm:gap-6">
+                <dt className="font-display text-[16px] font-extrabold text-burgundy">{f.t}</dt>
+                <dd className="text-[16px] leading-relaxed text-charcoal/80">{f.d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       <section className="py-24 md:py-32">

@@ -61,14 +61,14 @@ export function Hero() {
                       </motion.span>
                     </span>
                     {ready && active === li && <SelectionBox tag={l.tag} />}
-                  </span>
+                  </span>{" "}
                 </span>
               ))}
             </h1>
           </LayoutGroup>
 
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.7 }} className="lead mt-7 max-w-[520px]">
-            We help ambitious businesses build powerful brands, create meaningful digital experiences and grow through strategic digital marketing.
+            NewFrame is a creative and digital marketing agency in India. We help ambitious businesses build powerful brands, create meaningful digital experiences and grow through strategic digital marketing.
           </motion.p>
 
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.7 }} className="mt-9 flex flex-wrap gap-3">

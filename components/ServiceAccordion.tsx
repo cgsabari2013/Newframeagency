@@ -1,8 +1,10 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Plus, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Plus, Check } from "lucide-react";
 import { services } from "@/lib/services";
+import { pagesForService, servicePath } from "@/lib/service-links";
 import type { VisualKind } from "@/lib/projects";
 import { ServiceIcon } from "./ui/ServiceIcon";
 import { EnquiryButton } from "./EnquiryButton";
@@ -20,13 +22,19 @@ export function ServiceAccordion() {
       const h = decodeURIComponent(window.location.hash.slice(1));
       if (services.some((s) => s.slug === h)) {
         setOpen((o) => (o.includes(h) ? o : [...o, h]));
-        setTimeout(() => document.getElementById(h)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+        const go = () => document.getElementById(h)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(go, 80);
+        setTimeout(go, 900); // correct the position once the panel and entrance animations have settled
       }
     };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+
+  // The decorative drawing is only mounted once a panel has been opened.
+  const [seen, setSeen] = useState<string[]>([services[0].slug]);
+  useEffect(() => setSeen((v) => Array.from(new Set([...v, ...open]))), [open]);
 
   const toggle = (slug: string) => setOpen((o) => (o.includes(slug) ? o.filter((s) => s !== slug) : [...o, slug]));
 
@@ -48,37 +56,46 @@ export function ServiceAccordion() {
             const isOpen = open.includes(s.slug);
             return (
               <section key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-h`} className="scroll-mt-[150px]">
-                <h2 id={`${s.slug}-h`} className="!text-current">
-                  <button type="button" onClick={() => toggle(s.slug)} aria-expanded={isOpen} aria-controls={`${s.slug}-panel`}
-                    className="group flex w-full items-center gap-4 py-7 text-left md:gap-8 md:py-9">
-                    <span className="hidden w-12 font-display text-[15px] font-bold tracking-[0.14em] text-burgundy-rich md:block">{s.no}</span>
-                    <ServiceIcon k={s.icon} tile={isOpen ? "bg-burgundy text-cream" : "bg-white text-burgundy"} />
-                    <span className="flex-1">
-                      <span className={`block font-display text-[22px] font-extrabold leading-tight tracking-tight transition-colors md:text-[34px] ${isOpen ? "text-burgundy-rich" : "text-burgundy group-hover:text-burgundy-rich"}`}>{s.title}</span>
-                      <span className="mt-1 hidden text-[15px] font-normal text-muted md:block">{s.short}</span>
-                    </span>
-                    <motion.span animate={{ rotate: isOpen ? 135 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 20 }}
-                      className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border-[1.5px] transition-colors ${isOpen ? "border-orange bg-orange text-charcoal" : "border-charcoal/20 text-burgundy group-hover:border-orange"}`}>
-                      <Plus className="h-5 w-5" aria-hidden />
-                    </motion.span>
-                  </button>
-                </h2>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div id={`${s.slug}-panel`} key="panel" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-                      transition={{ height: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.3 } }} className="overflow-hidden">
+                {/* The whole row is clickable, but only the service name sits inside the heading. */}
+                <div className="group relative flex w-full items-center gap-4 py-7 text-left md:gap-8 md:py-9">
+                  <span aria-hidden className="hidden w-12 font-display text-[15px] font-bold tracking-[0.14em] text-burgundy-rich md:block">{s.no}</span>
+                  <ServiceIcon k={s.icon} tile={isOpen ? "bg-burgundy text-cream" : "bg-white text-burgundy"} />
+                  <div className="flex-1">
+                    <h2 id={`${s.slug}-h`} className="!text-current">
+                      <button type="button" onClick={() => toggle(s.slug)} aria-expanded={isOpen} aria-controls={`${s.slug}-panel`}
+                        className={`block w-full text-left font-display text-[22px] font-extrabold leading-tight tracking-tight transition-colors after:absolute after:inset-0 after:content-[''] md:text-[34px] ${isOpen ? "text-burgundy-rich" : "text-burgundy group-hover:text-burgundy-rich"}`}>{s.title}</button>
+                    </h2>
+                    <p className="mt-1 hidden text-[15px] font-normal text-muted md:block">{s.short}</p>
+                  </div>
+                  <motion.span aria-hidden animate={{ rotate: isOpen ? 135 : 0 }} transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                    className={`grid h-12 w-12 shrink-0 place-items-center rounded-full border-[1.5px] transition-colors ${isOpen ? "border-orange bg-orange text-charcoal" : "border-charcoal/20 text-burgundy group-hover:border-orange"}`}>
+                    <Plus className="h-5 w-5" />
+                  </motion.span>
+                </div>
+                {/* Always in the HTML so search engines can read it; `inert` keeps closed panels out of the tab order. */}
+                <motion.div id={`${s.slug}-panel`} role="region" aria-labelledby={`${s.slug}-h`} inert={!isOpen} initial={false} animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+                  transition={{ height: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.3 } }} className="overflow-hidden">
                       <div className="grid gap-10 pb-12 md:pl-20 lg:grid-cols-[1.15fr_0.85fr]">
                         <div>
                           <p className="font-display text-[20px] font-semibold leading-snug text-charcoal md:text-[24px]">{s.description}</p>
                           <h3 className="mt-8 text-[13px] font-bold uppercase tracking-[0.16em] !text-burgundy-rich">What&apos;s included</h3>
                           <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                             {s.items.map((it, k) => (
-                              <motion.li key={it} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + k * 0.035 }}
+                              <motion.li key={it} initial={false} animate={isOpen ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }} transition={{ delay: isOpen ? 0.1 + k * 0.035 : 0 }}
                                 className="flex items-start gap-3 text-[15.5px] text-charcoal">
                                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-orange/15 text-burgundy-rich"><Check className="h-3 w-3" strokeWidth={3} aria-hidden /></span>{it}
                               </motion.li>
                             ))}
                           </ul>
+                          {pagesForService(s.slug).length > 0 && (
+                            <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+                              {pagesForService(s.slug).map((p) => (
+                                <Link key={p.slug} href={servicePath(p.slug)} className="inline-flex items-center gap-1.5 py-1 text-[15px] font-bold text-burgundy underline decoration-orange decoration-2 underline-offset-4">
+                                  {p.name} in detail <ArrowUpRight className="h-4 w-4" aria-hidden />
+                                </Link>
+                              ))}
+                            </p>
+                          )}
                           <div className="mt-9 flex flex-wrap gap-3">
                             <EnquiryButton type="service" service={s.title}>Enquire About This Service</EnquiryButton>
                             <EnquiryButton type="booking" service={s.title} variant="secondary" icon={<CalendarDays className="h-[17px] w-[17px]" />}>Book a 1-to-1 Session</EnquiryButton>
@@ -87,14 +104,12 @@ export function ServiceAccordion() {
                         <div className="relative hidden lg:block">
                           <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 rounded-[22px] border-[1.5px] border-charcoal bg-orange" />
                           <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] border-[1.5px] border-charcoal">
-                            <ProjectVisual kind={visualFor[s.icon]} tone={toneFor[i]} label={false} />
+                            {seen.includes(s.slug) && <ProjectVisual kind={visualFor[s.icon]} tone={toneFor[i]} label={false} />}
                             <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-burgundy">Illustration</span>
                           </div>
                         </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                </motion.div>
               </section>
             );
           })}

@@ -33,7 +33,7 @@ export function MaskReveal({ children, className = "", delay = 0, color = "#1111
       </motion.div>
       <motion.div
         aria-hidden
-        className="absolute inset-0 z-10 origin-right"
+        className="mask-panel absolute inset-0 z-10 origin-right"
         style={{ background: color }}
         initial={{ scaleX: 1 }}
         whileInView={{ scaleX: 0 }}

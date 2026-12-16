@@ -6,8 +6,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const pillars = [
-  { no: "01", title: "Design", text: "Create a powerful brand identity and digital experience that makes your business stand out.", href: "/services/#branding-creative-design", tone: "bg-burgundy text-cream", sub: "text-cream/75", art: <PenArt /> },
-  { no: "02", title: "Marketing", text: "Reach the right audience, generate leads and build meaningful customer relationships.", href: "/services/#social-media-marketing", tone: "bg-cream-peach text-burgundy", sub: "text-charcoal/70", art: <SignalArt /> },
+  { no: "01", title: "Design", text: "Create a powerful brand identity and digital experience that makes your business stand out.", href: "/services/branding-creative-design/", tone: "bg-burgundy text-cream", sub: "text-cream/75", art: <PenArt /> },
+  { no: "02", title: "Marketing", text: "Reach the right audience, generate leads and build meaningful customer relationships.", href: "/services/social-media-marketing/", tone: "bg-cream-peach text-burgundy", sub: "text-charcoal/70", art: <SignalArt /> },
   { no: "03", title: "Growth", text: "Turn your digital presence into measurable business opportunities through strategic marketing.", href: "/services/#digital-strategy-analytics", tone: "bg-orange text-charcoal", sub: "text-charcoal/85", art: <GrowthArt /> },
 ];
 

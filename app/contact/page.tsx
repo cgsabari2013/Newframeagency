@@ -7,8 +7,9 @@ import { site, mapQuery } from "@/lib/site";
 import { MapPin, Mail, ArrowUpRight, Navigation } from "lucide-react";
 
 export const metadata = pageMeta({
-  title: "Contact — Digital Marketing Agency in Pollachi, Coimbatore",
-  description: "Contact NewFrame Agency in Pollachi, Coimbatore for branding, social media marketing, website design, SEO and performance marketing. Send an enquiry and our team will get back to you.",
+  title: "Contact NewFrame Agency | Pollachi, Coimbatore",
+  description: "Send NewFrame an enquiry about branding, websites, SEO, social media, ads or video. Based in Pollachi, Coimbatore, Tamil Nadu.",
+  absoluteTitle: true,
   path: "/contact/",
 });
 

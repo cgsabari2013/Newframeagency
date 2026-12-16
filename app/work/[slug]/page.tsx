@@ -6,7 +6,8 @@ import { ProjectVisual } from "@/components/visuals/ProjectVisual";
 import { Reveal, MaskReveal } from "@/components/ui/Reveal";
 import { SplitWords } from "@/components/ui/SplitWords";
 import { EnquiryButton } from "@/components/EnquiryButton";
-import { ArrowLeft, ArrowUpRight, Check, Info } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArrowUpRight, Check, Info } from "lucide-react";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -16,7 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  return pageMeta({ title: `${p.title} — Sample Case Study`, description: p.summary, path: `/work/${p.slug}/` });
+  // Sample concepts stay visible but are not indexed. A project becomes indexable once it has verified results.
+  return pageMeta({ title: `${p.title} — Sample Case Study`, description: p.summary, path: `/work/${p.slug}/`, index: Boolean(p.verifiedResults?.length) });
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
@@ -38,7 +40,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       <header className="relative overflow-hidden pb-14 pt-[128px] md:pt-[160px]">
         <div aria-hidden className="grid-lines pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_30%_20%,#000_10%,transparent_70%)]" />
         <div className="container relative">
-          <Link href="/work/" className="inline-flex items-center gap-2 text-[14px] font-semibold text-burgundy hover:text-burgundy-rich"><ArrowLeft className="h-4 w-4" aria-hidden /> All work</Link>
+          <Breadcrumbs items={[{ name: "Our Work", path: "/work/" }, { name: p.title, path: `/work/${p.slug}/` }]} />
           <div className="mt-6 flex flex-wrap gap-2">
             <span className="rounded-full bg-burgundy px-3 py-1 text-[12px] font-bold text-cream">{p.workCategory}</span>
             <span className="rounded-full bg-orange px-3 py-1 text-[12px] font-bold text-charcoal">Sample concept</span>

@@ -7,8 +7,9 @@ import { EnquiryButton } from "@/components/EnquiryButton";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata = pageMeta({
-  title: "Services — Branding, Social Media, Performance Marketing, SEO & Web Design",
-  description: "Explore NewFrame's 10 service categories: branding, social media marketing, performance ads, SEO services in Coimbatore, website design, video, content, email & WhatsApp, influencer marketing and analytics.",
+  title: "Digital Marketing, Design & Web Services | NewFrame",
+  description: "Compare NewFrame's services: branding, SEO, social media, paid ads, UI/UX, websites, motion graphics, video, content and analytics.",
+  absoluteTitle: true,
   path: "/services/",
 });
 

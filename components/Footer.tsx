@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { nav, site } from "@/lib/site";
-import { services } from "@/lib/services";
+import { serviceLinks, servicePath } from "@/lib/service-links";
 import { SocialLinks } from "./ui/SocialLinks";
+import { CookieSettings } from "./Analytics";
 import { MapPin, Mail, ArrowUpRight } from "lucide-react";
 
 export function Footer() {
-  const footerServices = services.filter((s) => s.footerLabel);
   return (
     <footer id="site-footer" className="relative overflow-hidden bg-charcoal text-cream">
       <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-burgundy/40 blur-[120px]" />
@@ -19,7 +19,7 @@ export function Footer() {
               <img src="/brand/wordmark.png" alt="NewFrame Agency" width={1015} height={177} className="ml-3 mt-2.5 h-7 w-auto" loading="lazy" />
             </Link>
             <p className="mt-6 max-w-xs font-display text-2xl font-bold tracking-tight text-cream">From Idea to <span className="text-orange-glow">Impact.</span></p>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-cream/60">A creative and digital marketing agency in Pollachi, Coimbatore — open to ambitious brands across India and worldwide.</p>
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-cream/60">A creative and digital marketing agency <Link href="/digital-marketing-agency-pollachi/" className="underline decoration-cream/30 underline-offset-4 transition hover:text-white hover:decoration-orange">based in Pollachi</Link>, Coimbatore — open to ambitious brands across India, Europe and the Gulf.</p>
             <SocialLinks className="mt-6" />
           </div>
 
@@ -35,8 +35,8 @@ export function Footer() {
             <div>
               <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] !text-orange-glow">Services</h2>
               <ul className="mt-5 space-y-3 text-[15px]">
-                {footerServices.map((s) => (
-                  <li key={s.slug}><Link className="text-cream/75 transition hover:text-white hover:underline hover:decoration-orange hover:underline-offset-4" href={`/services/#${s.slug}`}>{s.footerLabel}</Link></li>
+                {serviceLinks.map((s) => (
+                  <li key={s.slug}><Link className="text-cream/75 transition hover:text-white hover:underline hover:decoration-orange hover:underline-offset-4" href={servicePath(s.slug)}>{s.name}</Link></li>
                 ))}
               </ul>
             </div>
@@ -65,9 +65,10 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-cream/10 py-7 pr-20 text-[14px] text-cream/55 md:flex-row md:items-center md:justify-between">
           <p>© 2026 NewFrame Agency. All Rights Reserved.</p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/terms/" className="hover:text-white">Terms &amp; Conditions</Link></li>
             <li><Link href="/privacy/" className="hover:text-white">Privacy Policy</Link></li>
+            <li className="empty:hidden"><CookieSettings className="hover:text-white" /></li>
           </ul>
         </div>
       </div>

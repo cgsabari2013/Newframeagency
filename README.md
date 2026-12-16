@@ -31,6 +31,23 @@ Every CTA (Request Consultation, Book a Session, Start a Project, Enquire About 
 
 There are no WhatsApp redirects. Setup and environment variables are in [SETUP-LEADS.md](SETUP-LEADS.md).
 
+## SEO, service pages and analytics
+
+| What | Where |
+|---|---|
+| Titles, descriptions, canonicals, noindex | `pageMeta()` in `lib/seo.tsx`, called by each page |
+| Structured data | `lib/seo.tsx`. Never add ratings, reviews or contact details that are not real. |
+| Service page copy and FAQs | `lib/service-pages.ts` (slugs and names: `lib/service-links.ts`) |
+| Homepage FAQs | `lib/home-faqs.ts` |
+| Sitemap pages and dates | `lib/routes.ts`. Change a date only when that page's content changes. |
+| Sample projects | Visible but `noindex`. A project becomes indexable once it has `verifiedResults`; then add it to `lib/routes.ts`. |
+
+Optional environment variables (Vercel → Settings → Environment Variables, then redeploy). Each feature stays off while its variable is empty:
+
+- `GOOGLE_SITE_VERIFICATION`: Google Search Console tag
+- `BING_SITE_VERIFICATION`: Bing Webmaster Tools tag
+- `NEXT_PUBLIC_GA_ID`: Google Analytics 4. It shows a cookie choice, loads only after "Accept", and sends `generate_lead` after a lead is saved. In GA4, mark `generate_lead` as a key event.
+
 ## Replace placeholder content
 
 - `lib/projects.ts`: 8 clearly labelled **sample concept** portfolio slots, drawn in code. Swap in real projects and images. Only add `verifiedResults` once the results are verified.

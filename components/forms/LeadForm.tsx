@@ -4,9 +4,10 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, AlertTriangle, Send, Loader2, RotateCcw } from "lucide-react";
 import { Button } from "../ui/Button";
 import {
-  BUDGET_OPTIONS, EMPTY_LEAD, LEAD_LABELS, SERVICE_OPTIONS, TIME_OPTIONS,
+  BUDGET_GROUPS, BUDGET_UNSURE, EMPTY_LEAD, LEAD_LABELS, SERVICE_OPTIONS, TIME_OPTIONS,
   requiresSchedule, todayIST, validateLead, type FormType, type LeadInput,
 } from "@/lib/leads";
+import { track } from "@/lib/analytics";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "success" } | { kind: "error"; message: string };
 
@@ -66,7 +67,12 @@ export function LeadForm({ formType, defaultService, submitLabel, onDone, compac
         body: JSON.stringify({ ...values, formType, website: hp, startedAt: startedAt.current, sourcePage: window.location.pathname }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) { setStatus({ kind: "success" }); return; }
+      if (res.ok && data.ok) {
+        // Fires only after the server confirms the lead was saved. No personal details are sent.
+        track("generate_lead", { form_type: formType, service: values.service });
+        setStatus({ kind: "success" });
+        return;
+      }
       if (res.status === 422 && data.errors) setErrors(data.errors);
       setStatus({ kind: "error", message: data.message || "Something went wrong while sending your enquiry. Please try again." });
     } catch {
@@ -76,7 +82,7 @@ export function LeadForm({ formType, defaultService, submitLabel, onDone, compac
 
   if (status.kind === "success") return <Success onDone={onDone} />;
 
-  const req = (k: keyof LeadInput) => ["fullName", "email", "phone", "service", "projectDescription"].includes(k) || (needSchedule && (k === "preferredDate" || k === "preferredTime"));
+  const req = (k: keyof LeadInput) => ["fullName", "email", "service", "projectDescription"].includes(k) || (needSchedule && (k === "preferredDate" || k === "preferredTime"));
   const f = (k: keyof LeadInput) => {
     const id = `${uid}-${k}`;
     const err = touched[k] && errors[k];
@@ -88,7 +94,7 @@ export function LeadForm({ formType, defaultService, submitLabel, onDone, compac
   };
   const Label = ({ k }: { k: keyof LeadInput }) => (
     <label htmlFor={`${uid}-${k}`} className="mb-1.5 block text-[14px] font-semibold text-charcoal">
-      {LEAD_LABELS[k]}{req(k) && <span className="text-burgundy-rich" aria-hidden> *</span>}
+      {LEAD_LABELS[k]}{req(k) ? <span className="text-burgundy-rich" aria-hidden> *</span> : k === "phone" ? <span className="font-normal text-muted"> (optional)</span> : null}
     </label>
   );
   const Err = ({ k }: { k: keyof LeadInput }) => (
@@ -119,7 +125,8 @@ export function LeadForm({ formType, defaultService, submitLabel, onDone, compac
         <Label k="budget" />
         <select {...f("budget")} onChange={(e) => set("budget", e.target.value)} className={`field ${selectBg} ${values.budget ? "" : "text-muted"}`}>
           <option value="">Select a range</option>
-          {BUDGET_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
+          {BUDGET_GROUPS.map((g) => <optgroup key={g.label} label={g.label}>{g.options.map((o) => <option key={o} value={o}>{o}</option>)}</optgroup>)}
+          <option value={BUDGET_UNSURE}>{BUDGET_UNSURE}</option>
         </select>
         <Err k="budget" />
       </div>

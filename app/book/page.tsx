@@ -13,8 +13,9 @@ const consultationTopics = [
 import { Send, PhoneCall, CalendarCheck2, Info } from "lucide-react";
 
 export const metadata = pageMeta({
-  title: "Book a 1-to-1 Session — Branding & Digital Marketing Consultation",
-  description: "Request a personal consultation with NewFrame to discuss your brand, marketing strategy, website or creative requirements.",
+  title: "Book a 1-to-1 Marketing Consultation | NewFrame",
+  description: "Request a one-to-one session with NewFrame about your brand, website, marketing or video project. We confirm each time slot personally.",
+  absoluteTitle: true,
   path: "/book/",
 });
 

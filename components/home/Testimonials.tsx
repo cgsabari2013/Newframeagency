@@ -27,7 +27,7 @@ export function Testimonials() {
   const onDrag = (_: unknown, info: PanInfo) => { if (info.offset.x < -60) go(1); else if (info.offset.x > 60) go(-1); };
 
   return (
-    <section id="testimonials" className="relative overflow-hidden bg-orange py-24 md:py-32" aria-roledescription="carousel" aria-label="Client testimonials">
+    <section id="testimonials" data-nosnippet="" className="relative overflow-hidden bg-orange py-24 md:py-32" aria-roledescription="carousel" aria-label="Client testimonials">
       <div className="container">
         <SectionHeading eyebrow="Testimonials" title="Good Relationships. Better Results." highlight={["Better"]} />
         <div className="mt-14 grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
