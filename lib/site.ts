@@ -38,13 +38,13 @@ export const site = {
     country: "IN",
   },
 
-  // TODO: paste your profile URLs. Empty entries render as inactive icons.
+  // Profile URLs. Empty entries render as inactive icons.
   social: {
     // These also go into structured data (sameAs), so use the agency's own accounts, not personal profiles.
     instagram: "https://www.instagram.com/newframe.agency/",
     facebook: "https://www.facebook.com/profile.php?id=61597256147065",
     linkedin: "https://www.linkedin.com/company/newframe-agency/",
-    youtube: "https://www.youtube.com/channel/UCLkMZ_GqjFIXZvbm9uftdJQ",
+    youtube: "https://www.youtube.com/@Newframe.agency",
   },
 
   // Enquiries are handled by /api/enquiry (Supabase + Resend). See SETUP-LEADS.md.
